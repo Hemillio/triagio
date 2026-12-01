@@ -1,0 +1,12 @@
+VALIDACAO FUNCIONAL - TRIAGIO
+Responsavel: Danilo Feitosa do Carmo
+Commit: 653edc56f5d7cad46fe2777bfba38e00554871c2
+ter 01 dez 2026 16:41:45 -03
+Fedora release 44 (Forty Four)
+Python 3.14.10
+No broken requirements found.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+d844fde80307 (head)
+total 88K
+-rw-r--r--. 1 danilo danilo 88K dez  1 16:37 triagio.db

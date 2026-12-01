@@ -1,0 +1,2 @@
+(1, 1, None, 'LaudoDisponivel')
+(2, 1, 1, 'EmPreenchimento')

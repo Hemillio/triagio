@@ -1,0 +1,10 @@
+total 24K
+drwxr-xr-x. 1 danilo danilo  130 dez  1 13:57 .
+drwxr-xr-x. 1 danilo danilo   88 dez  1 16:17 ..
+drwxr-xr-x. 1 danilo danilo  156 dez  1 13:57 app
+-rw-r--r--. 1 danilo danilo  370 dez  1 13:57 config.py
+-rw-r--r--. 1 danilo danilo  213 dez  1 13:57 .env.example
+drwxr-xr-x. 1 danilo danilo   90 dez  1 13:57 migrations
+-rw-r--r--. 1 danilo danilo 5,5K dez  1 13:57 README.md
+-rw-r--r--. 1 danilo danilo  134 dez  1 13:57 requirements.txt
+-rw-r--r--. 1 danilo danilo   99 dez  1 13:57 run.py
