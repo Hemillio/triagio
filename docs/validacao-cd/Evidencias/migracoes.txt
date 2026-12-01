@@ -1,0 +1,7 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 33b8581b3ab5, cria tabelas de clientes e veiculos
+INFO  [alembic.runtime.migration] Running upgrade 33b8581b3ab5 -> c0e3143be8e8, adiciona tabela de agendamentos
+INFO  [alembic.runtime.migration] Running upgrade c0e3143be8e8 -> 7c79cb676899, adiciona tabelas de vistorias avarias pertences e fotos
+INFO  [alembic.runtime.migration] Running upgrade 7c79cb676899 -> 9d31b8a45f0c, adiciona tokens de acesso
+INFO  [alembic.runtime.migration] Running upgrade 9d31b8a45f0c -> d844fde80307, adiciona laudos vinculados a vistorias

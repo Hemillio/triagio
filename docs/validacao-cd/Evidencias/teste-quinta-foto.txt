@@ -1,0 +1,2 @@
+Limite de 4 fotos por vistoria atingido.
+HTTP 422

@@ -1,0 +1,2 @@
+Esta vistoria já foi finalizada e não pode ser finalizada novamente.
+HTTP 422

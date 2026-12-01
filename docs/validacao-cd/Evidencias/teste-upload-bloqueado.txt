@@ -1,0 +1,2 @@
+Não é permitido adicionar fotos depois de finalizar a vistoria.
+HTTP 422
