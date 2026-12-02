@@ -117,3 +117,76 @@ O detalhamento das rotas, dos campos e das validações do módulo de vistoria e
 
 
 - 2026-09-16: primeira versão
+
+## 9. Acompanhamento da implementação
+
+**Data de referência:** 02/12/2026.
+
+Esta seção registra a situação técnica das histórias de usuário
+e as divergências identificadas entre os requisitos originais
+e a implementação atual.
+
+Os critérios de aceitação e as prioridades Must/Should
+permanecem inalterados.
+
+### 9.1 Situação das histórias de usuário
+
+| História | Situação técnica | Evidências principais |
+|---|---|---|
+| HU-01 | Implementada | PRs #6, #7 e #9; testes de cadastro |
+| HU-02 | Parcialmente atendida | PR #8; Issue #19 |
+| HU-03 | Implementada | PR #10; testes de vistoria |
+| HU-04 | Implementada, com ressalva de unidade de tamanho | PR #14; testes de fotografias |
+| HU-05 | Implementada | PR #13; testes de histórico |
+| HU-06 | Implementada para demonstração local, com limitações de segurança | PR #11; Issue #17 |
+| HU-07 | Implementada | PR #12; testes de laudo |
+
+### 9.2 Divergências e limitações conhecidas
+
+| Critério | Situação observada | Encaminhamento |
+|---|---|---|
+| CA-02.3 | O sistema permite agendamentos simultâneos sem controle automático de capacidade ou incompatibilidade. | [Issue #19](https://github.com/Hemillio/triagio/issues/19). |
+| CA-02.4 | Não há mecanismo de indisponibilidade baseado na capacidade da oficina. | Tratar juntamente com a Issue #19. |
+| CA-04.3 e RN-03 | O requisito utiliza 3 MB; a implementação limita cada arquivo a 3 MiB, equivalentes a 3.145.728 bytes. | Confirmar a unidade pretendida com a equipe antes de alterar o requisito ou o código. |
+| CA-06.2 | O acompanhamento utiliza token, mas a interface ainda apresenta o menu da área interna. | Considerar na revisão da [Issue #17](https://github.com/Hemillio/triagio/issues/17). |
+| HU-06 | O acompanhamento foi validado localmente; o acesso remoto em ambiente publicado não foi validado. | Manter a restrição de demonstração local até que existam proteções adequadas. |
+
+### 9.3 Restrições de segurança
+
+A versão acadêmica atual deve ser utilizada exclusivamente
+em ambiente local, com dados fictícios.
+
+A área interna ainda não possui autenticação e os formulários
+não possuem proteção CSRF. Os tokens de acompanhamento
+não possuem mecanismos de expiração ou revogação.
+
+Essas limitações estão documentadas no [README.md](README.md)
+e no [CD.md](CD.md).
+
+A revisão de segurança foi registrada pela responsável na
+[Issue #17](https://github.com/Hemillio/triagio/issues/17),
+com validação e encerramento ainda pendentes na data de referência.
+
+### 9.4 Evidências de verificação
+
+- [Relatório de validação funcional do CD](docs/validacao-cd/VALIDACAO_CD.md).
+- [Testes automatizados](tests/).
+- [Execuções do GitHub Actions](https://github.com/Hemillio/triagio/actions).
+- [Histórico das iterações](ITERACOES.md).
+- [Registro da priorização do backlog](BACKLOG.md).
+
+Os 13 grupos de testes funcionais aprovados no relatório
+de validação não representam uma auditoria integral de
+segurança nem comprovam automaticamente o atendimento
+de todos os critérios de aceitação.
+
+### 9.5 Registro das decisões de escopo
+
+As issues #19, #20 e #21 representam pendências ou
+possibilidades de evolução do sistema.
+
+A classificação dessas atividades como melhorias futuras
+depende de confirmação da equipe.
+
+Nenhum requisito original foi removido ou reclassificado
+por esta atualização documental.
