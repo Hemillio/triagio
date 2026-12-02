@@ -1,14 +1,13 @@
-
 # Iterações — Triagio
 
-> **Registro de planejamento, execução e acompanhamento**  
-> **Disciplina:** Engenharia de Software — UFT  
-> **Equipe:** Hemillio, Kauane, Danilo e João  
-> **Atualização documental:** 17/11/2026
+> **Registro de planejamento, execução e acompanhamento**\
+> **Disciplina:** Engenharia de Software — UFT\
+> **Equipe:** Hemillio, Kauane, Danilo e João\
+> **Atualização documental:** 02/12/2026
 >
-> **Como ler este documento:** a Seção 1 preserva o **planejamento inicial proposto**; as seções seguintes registram **entregas e evidências posteriores**. O planejamento inicial não deve ser interpretado como a situação atual. Datas de sprint, pontos de esforço e resultados de avaliações não registrados não foram inventados.
+> **Como ler este documento:** a Seção 1 preserva o planejamento inicial proposto; as seções seguintes registram entregas e evidências posteriores. O planejamento inicial não deve ser interpretado como a situação atual. Datas de sprint, pontos de esforço e resultados de avaliações não registrados não foram inventados.
 
-Este arquivo acompanha o planejamento e os resultados das iterações da equipe. O processo geral está descrito em [PROCESSO.md](PROCESSO.md), as histórias em [REQUISITOS.md](REQUISITOS.md), as decisões técnicas em [PROJETO.md](PROJETO.md) e [ARQUITETURA.md](ARQUITETURA.md).
+Este arquivo acompanha o planejamento e os resultados das iterações da equipe. O processo geral está descrito em [PROCESSO.md](PROCESSO.md), as histórias em [REQUISITOS.md](REQUISITOS.md), as decisões técnicas em [PROJETO.md](PROJETO.md) e [ARQUITETURA.md](ARQUITETURA.md). A priorização de encerramento está em [BACKLOG.md](BACKLOG.md).
 
 ---
 
@@ -88,94 +87,123 @@ O arquivo inicial deixava por preencher: histórias planejadas e concluídas, po
 
 ## 2. Execução — situação das histórias de usuário
 
-> **Atualização com base no histórico de desenvolvimento apresentado pela equipe até 17/11/2026.** Os links abaixo permitem consultar as entregas. A conclusão técnica da implementação não equivale, por si só, a uma validação formal do professor ou a uma demonstração completa para usuários reais.
+> Atualização baseada no histórico de PRs e nos registros disponíveis em 02/12/2026, tomando o commit [`43b3e8b`](https://github.com/Hemillio/triagio/commit/43b3e8bc98edf4145baad71909946f31b1473a4a) como referência da `main`. Implementação técnica não implica aprovação integral dos requisitos nem avaliação formal pelo professor.
 
-| História | Responsável principal | Situação técnica informada | Evidências no GitHub |
+| História | Responsável principal | Situação técnica | Evidências no GitHub |
 |---|---|---|---|
-| HU-01 — Cadastro de clientes e veículos | Kauane | Implementada | [PR #6](https://github.com/Hemillio/triagio/pull/6), [PR #7](https://github.com/Hemillio/triagio/pull/7), correções no [PR #9](https://github.com/Hemillio/triagio/pull/9) |
-| HU-02 — Agendamento de recepção | Hemillio | Implementada | [PR #8](https://github.com/Hemillio/triagio/pull/8) |
+| HU-01 — Cadastro de clientes e veículos | Kauane | Implementada | [PR #6](https://github.com/Hemillio/triagio/pull/6), [#7](https://github.com/Hemillio/triagio/pull/7), [#9](https://github.com/Hemillio/triagio/pull/9) |
+| HU-02 — Agendamento de recepção | Hemillio | Implementação básica; critérios de conflito/capacidade pendentes | [PR #8](https://github.com/Hemillio/triagio/pull/8), [Issue #19](https://github.com/Hemillio/triagio/issues/19) |
 | HU-03 — Checklist e finalização da vistoria | Danilo | Implementada | [PR #10](https://github.com/Hemillio/triagio/pull/10) |
 | HU-04 — Fotografias da vistoria | Danilo | Implementada | [PR #14](https://github.com/Hemillio/triagio/pull/14) |
 | HU-05 — Histórico de vistorias | Kauane | Implementada | [PR #13](https://github.com/Hemillio/triagio/pull/13) |
-| HU-06 — Acompanhamento por token | João | Implementada | [PR #11](https://github.com/Hemillio/triagio/pull/11) |
+| HU-06 — Acompanhamento por token | João | Implementada localmente; limitações de segurança e acesso externo | [PR #11](https://github.com/Hemillio/triagio/pull/11) |
 | HU-07 — Laudo em PDF | João | Implementada | [PR #12](https://github.com/Hemillio/triagio/pull/12) |
 
-**Leitura correta:** “Implementada” significa que há evidências de código e integração relatadas pela equipe; não implica que o grupo tenha medido ou aprovado pontos de história posteriormente.
+As evidências de execução funcional e os limites da cobertura são apresentados na Seção 2.3 e em [REQUISITOS.md](REQUISITOS.md).
 
-### 2.1 Entregas complementares (além das histórias acima)
+### 2.1 Entregas complementares
 
-| Tipo de trabalho | Evidências |
+| Trabalho | Evidências |
 |---|---|
-| Planejamento e contratos iniciais | [PR #1](https://github.com/Hemillio/triagio/pull/1), [PR #2](https://github.com/Hemillio/triagio/pull/2), [PR #3](https://github.com/Hemillio/triagio/pull/3), [PR #5](https://github.com/Hemillio/triagio/pull/5) |
+| Planejamento e contratos iniciais | [PR #1](https://github.com/Hemillio/triagio/pull/1), [#2](https://github.com/Hemillio/triagio/pull/2), [#3](https://github.com/Hemillio/triagio/pull/3), [#5](https://github.com/Hemillio/triagio/pull/5) |
 | Estrutura Flask e banco compartilhado | [PR #4](https://github.com/Hemillio/triagio/pull/4) |
-| Correções de cadastro | [PR #9](https://github.com/Hemillio/triagio/pull/9) |
-| Padronização de interface, formulários, navegação e datas | [PR #15](https://github.com/Hemillio/triagio/pull/15) |
-| Integração contínua (CI) com GitHub Actions | [PR #16](https://github.com/Hemillio/triagio/pull/16) |
+| Correções de cadastro | [PR #9](https://github.com/Hemillio/triagio/pull/9), [commit 653edc5](https://github.com/Hemillio/triagio/commit/653edc56f5d7cad46fe2777bfba38e00554871c2) |
+| Interface, navegação e datas | [PR #15](https://github.com/Hemillio/triagio/pull/15), [commit 19b7932](https://github.com/Hemillio/triagio/commit/19b7932) |
+| Integração contínua | [PR #16](https://github.com/Hemillio/triagio/pull/16) |
+| Atualização do guia e documentação de execução | [PR #23](https://github.com/Hemillio/triagio/pull/23), [#24](https://github.com/Hemillio/triagio/pull/24) |
+| Empacotamento e validação segura do CD | [PR #25](https://github.com/Hemillio/triagio/pull/25), [#26](https://github.com/Hemillio/triagio/pull/26); [Issue #22](https://github.com/Hemillio/triagio/issues/22) encerrada |
+| Validação funcional e relatório | [PR #28](https://github.com/Hemillio/triagio/pull/28), integrado em 01/12 |
+| Atualização da action de configuração do Python | [PR #29](https://github.com/Hemillio/triagio/pull/29), revisado por Danilo e integrado em 02/12 |
+| Documentação técnica da implementação | [PR #30](https://github.com/Hemillio/triagio/pull/30), aberto e aguardando revisão na data de referência |
 
-Os PRs devem ser consultados para conferir autores, revisões, datas de merge e arquivos alterados. O registro retrospectivo acima **não atribui automaticamente uma data de conclusão à história inteira** apenas com base na data de abertura de um PR.
+O PR #27 foi fechado sem merge e não é contabilizado como contribuição integrada. O histórico de PRs não permite inferir automaticamente a data de conclusão de cada história inteira.
 
-### 2.2 Testes e integração contínua
+### 2.2 Testes, integração e entrega contínua
 
-- **Testes locais:** a equipe registrou execução de `python -m pytest -q` com **33 testes aprovados**.
-- **Integração contínua:** foi criado `.github/workflows/testes.yml` para executar o `pytest` em Pull Requests voltados à `main` e em `push` na `main`.
-- **Evidência observada:** na aba **Actions**, o grupo conferiu execuções com status de sucesso tanto no PR #16 quanto após seu merge.
-- **Limite da evidência:** a quantidade exata de testes executados no ambiente do GitHub deve ser confirmada no log do job; o indicador verde sozinho confirma sucesso do workflow, não a contagem detalhada.
-- **CD (entrega/implantação contínua):** ainda não estava configurado no último acompanhamento; foi identificado como trabalho futuro/pendente de execução.
+- A suíte automatizada contém 33 testes mapeados, abrangendo aplicação, cadastros, agenda, histórico, vistorias e portal.
+- O workflow [testes.yml](.github/workflows/testes.yml) executa `python -m pytest -q` em PRs destinados à `main` e em pushes nessa branch.
+- A entrega contínua foi implementada: após sucesso dos testes em push para `main`, o job de pacote monta o ZIP de arquivos permitidos do mesmo commit, extrai-o em ambiente limpo, instala as dependências, aplica migrações e verifica a rota inicial com o servidor restrito a `127.0.0.1`, sem debug.
+- O Artifact é publicado somente após a validação e tem retenção de sete dias. A inicialização no computador da demonstração continua manual. Não há implantação pública automática.
+- A atualização do `actions/setup-python` para `v7.1.0` preservou a versão do Python 3.14 e as condições do pipeline; o PR #29 passou pela CI e pela revisão de outro integrante.
+
+| Evidência | Resultado |
+|---|---|
+| [Execução 46697504594 — commit 653edc5](https://github.com/Hemillio/triagio/actions/runs/46697504594) | CI e pacote aprovados; 33 testes registrados no relatório de validação |
+| [Execução 46957563351 — commit 43b3e8b](https://github.com/Hemillio/triagio/actions/runs/46957563351) | Jobs de testes e validação do pacote concluídos com sucesso; Artifact publicado |
+
+A execução mais recente citada está associada ao Artifact `triagio-43b3e8bc98edf4145baad71909946f31b1473a4a`, com expiração registrada para 09/12/2026 às 16h56 (horário de Palmas). Não é uma seleção definitiva do pacote da apresentação: João e Hemillio deverão verificar o commit aprovado escolhido após as integrações necessárias. Ver [CD.md](CD.md) e [GUIA_CD_LOCAL.md](GUIA_CD_LOCAL.md).
+
+### 2.3 Validação funcional do pacote
+
+Em 01/12/2026, Danilo executou uma validação independente em Fedora 44, Python 3.14.10, com SQLite e dados fictícios, usando o pacote referente ao commit `653edc5`.
+
+| Indicador do roteiro executado | Resultado |
+|---|---:|
+| Grupos de testes funcionais aprovados | 13 |
+| Grupos reprovados | 0 |
+| Grupos pendentes no roteiro | 0 |
+| Cenários discriminados (incluindo subtestes) | 18 |
+| Evidências publicadas | 26 |
+
+Foram verificados cadastro, vistoria, checklist, restrições de fotografias, finalização e bloqueios posteriores, integração com histórico, portal por token, laudo e agenda. O [relatório integrado pelo PR #28](docs/validacao-cd/VALIDACAO_CD.md) contém os resultados observados, o ambiente, a identificação do pacote e as evidências.
+
+O relatório não comprova uma auditoria integral de segurança, todos os limites de fronteira, concorrência ou a validação individual de todos os integrantes. O ensaio da versão selecionada para a apresentação permanece a confirmar.
+
+### 2.4 Revisão de segurança e privacidade
+
+Kauane registrou na [Issue #17](https://github.com/Hemillio/triagio/issues/17#issuecomment-7149813626), em 24/11/2026 às 22h39 (horário de Palmas), que analisou as condições de segurança e considerou desnecessárias proteções adicionais para o cenário acadêmico local com dados fictícios. Solicitou validação de Hemillio para encerrar a issue.
+
+O README e o CD documentam a ausência de login interno e de CSRF; o README também informa a inexistência de expiração e revogação de tokens. A validação posterior identificou a presença do menu administrativo no portal. Esse ponto deve ser considerado na complementação da análise. A issue permanece aberta na data de referência; não se deve interpretar a revisão como certificação de segurança ou autorização para implantação pública.
 
 ---
 
 ## 3. Quadro Kanban do grupo
 
-**Ferramenta:** GitHub Projects.  
+**Ferramenta:** GitHub Projects.\
 **Quadro:** [Triagio — Quadro de Tarefas](https://github.com/users/Hemillio/projects/1).
-
-O grupo usa um fluxo visual para registrar tarefas, responsáveis e entregas:
 
 | Coluna | Significado |
 |---|---|
-| Backlog | Ideias e atividades futuras ainda não priorizadas para execução imediata |
-| Ready | Atividades definidas e prontas para iniciar |
-| In progress | Atividades que estão sendo executadas |
-| In review | Atividades aguardando conferência, revisão ou aprovação |
-| Done | Atividades concluídas |
-
-Em registro apresentado pela equipe, o quadro já reunia **16 cartões de Pull Requests em `Done`**. Isso mostra entregas concluídas no repositório, mas **não significa que todos os 16 PRs pertenceram à mesma iteração**. O status e a quantidade de cartões podem mudar após esta atualização.
+| Backlog | Trabalho ainda não iniciado; pode conter melhorias futuras |
+| Ready | Atividade definida e pronta para iniciar |
+| In progress | Trabalho em execução |
+| In review | Trabalho aguardando revisão ou aprovação |
+| Done | Atividade concluída |
 
 ### 3.1 Responsabilidades por módulo
 
-| Integrante | Área principal no desenvolvimento |
+| Integrante | Área principal |
 |---|---|
-| Hemillio | Arquitetura, estrutura Flask, agendamentos, interface e configuração de CI |
-| Kauane | Clientes, veículos e histórico |
-| Danilo | Checklist, finalização de vistorias e fotografias |
-| João | Portal de acompanhamento por token e laudos |
+| Hemillio | Arquitetura, estrutura Flask, agendamentos, interface e preparação da demonstração |
+| Kauane | Clientes, veículos, histórico e revisão de segurança e privacidade |
+| Danilo | Checklist, finalização, fotografias, documentação da implementação e priorização do backlog |
+| João | Portal, laudos e manutenção do CI/CD |
 
-A atribuição de cada cartão deve representar as contribuições reais; trabalhos compartilhados podem ter mais de um responsável.
+A divisão de responsabilidades é complementada por revisão cruzada. Conforme [PROCESSO.md](PROCESSO.md), a priorização do backlog é atribuída a Danilo e a revisão deve ser feita por outro integrante.
 
-### 3.2 Trabalho ainda planejado ou em andamento
+### 3.2 Registro da priorização de encerramento
 
-**Não registrar os itens abaixo como concluídos antes de existirem evidências.** A posição exata no quadro deve acompanhar a execução real:
+Na visualização [Priority board](https://github.com/users/Hemillio/projects/1/views/2), em 02/12/2026 às 16h05 (horário de Palmas), estavam visíveis os seguintes cartões ativos:
 
-- **CD — entrega/implantação contínua:** pendente de implementação e validação; a equipe manifestou intenção de colocá-la em `Ready`.
-- **Refinamento visual/CSS:** possível trabalho contínuo posterior ao PR #15; confirmar se há tarefa realmente em `In progress` e qual é seu escopo novo.
-- **Segurança e privacidade:** revisão técnica recomendada antes de implantação pública.
-- **Implantação e operação:** definir ambiente, variáveis de configuração, acesso, armazenamento e procedimentos de manutenção.
-- **Apresentação/review final:** preparar demonstração e evidências solicitadas na disciplina.
+| Item | Prioridade | Status observado |
+|---|---|---|
+| Issue #17 | P0 | In progress |
+| Issue #18 | P0 | In review |
+| PR #30, vinculado à Issue #18 | P0 | In review |
+| Issue #19 | P1 | Backlog |
+| Issue #20 | P2 | Backlog |
+
+Também havia 18 cartões em Done, sem prioridade definida. A Issue #21 não aparecia no quadro observado. A contagem de 23 cartões é histórica e não equivale a 23 histórias de usuário. O merge do PR #29 ocorreu posteriormente à captura.
+
+As justificativas, responsáveis e decisões de escopo estão em [BACKLOG.md](BACKLOG.md). A classificação das melhorias futuras é provisória até confirmação do grupo; os critérios originais dos requisitos permanecem válidos.
 
 ---
 
 ## 4. Registro do Review Parcial (encontro 9)
 
-**Situação informada pela equipe:** a turma/grupo avançou além desse conteúdo, mas **não realizou uma sessão formal de Review Parcial** para o Triagio.
+A versão anterior deste documento registrava que não teria ocorrido uma sessão formal de Review Parcial do Triagio. A presente atualização não dispõe de ata, data, registro de avaliação ou manifestação do professor que permita confirmar a natureza da atividade realizada ou corrigir essa informação de modo conclusivo.
 
-Consequentemente:
-
-- Não são atribuídos comentários, notas, defeitos ou solicitações a um professor ou a outra equipe.
-- Não há uma ata de observações de avaliadores a apresentar como se a sessão tivesse ocorrido.
-- Eventuais correções podem ser documentadas como revisões internas ou alterações identificadas pelo próprio grupo, vinculadas aos PRs correspondentes.
-- Caso o professor solicite um registro substitutivo, a equipe deverá confirmar com ele o formato aceito.
-
-Este registro não afirma que uma atividade avaliativa obrigatória foi formalmente cumprida.
+A equipe deverá confirmar se houve apresentação parcial do projeto, reunião interna ou review formal solicitado na disciplina e registrar o que efetivamente ocorreu. Não são atribuídos comentários, notas ou solicitações ao professor sem evidência. Eventuais correções técnicas continuam vinculadas aos PRs correspondentes.
 
 ---
 
@@ -183,120 +211,103 @@ Este registro não afirma que uma atividade avaliativa obrigatória foi formalme
 
 ### 5.1 O que o histórico comprova
 
-Os Pull Requests e seus commits permitem verificar **o que mudou**, **quem contribuiu**, **quando a alteração foi registrada** e **quando houve integração à `main`**. O quadro Projects permite acompanhar o estado de cada cartão.
+Os Pull Requests, commits e registros do GitHub Actions documentam o trabalho entregue e as datas de integração. Os períodos abaixo são agrupamentos retrospectivos das evidências, e não sprints formalmente planejadas, salvo quando houver confirmação específica da equipe. Datas de integração são apresentadas no horário de Palmas (UTC−3).
 
-### 5.2 O que ainda precisa ser reconstruído
+| Período de referência | Entregas observadas | Evidência |
+|---|---|---|
+| 28 a 30/10/2026 | Contratos, estrutura e integração dos quatro módulos | PRs #1 a #14 |
+| 05 a 10/11/2026 | Recorte de duas entregas usado no Burndown; merges de interface e CI em 10/11 | PRs #15 e #16, Seção 6 |
+| 17 a 24/11/2026 | Atualização de documentação e integração do CD seguro | PRs #23, #24, #25 e #26 |
+| 01/12/2026 | Correções de cadastro e datas; validação funcional local, relatório integrado e Issue #22 encerrada | Commits 19b7932 e 653edc5; PR #28; Issue #22 |
+| 02/12/2026 | Priorização do backlog, publicação da documentação técnica e revisão/integração da atualização da CI | Priority board, PRs #29 e #30 |
 
-No arquivo inicial não foram registradas datas efetivas, estimativas finais ou recortes de cada sprint. Por isso, **não é possível afirmar que os PRs #1 a #16 equivalem a uma, duas ou mais iterações de duração fixa** apenas olhando a coluna `Done`.
+### 5.2 Limites do registro de iterações
 
-A equipe precisa identificar, com base em decisões reais e evidências, os limites dos ciclos que executou. Se não houve sprints formalmente delimitadas, registrar que o trabalho ocorreu em fluxo contínuo com entregas incrementais, em vez de inventar ciclos passados.
+O processo prevê iterações de duas semanas, mas o repositório não comprova a capacidade planejada, as estimativas consensuais e todos os limites efetivos de cada sprint. A equipe deve registrar essas informações quando confirmadas. Não se calculam velocidade em pontos ou percentual de conclusão de sprint sem dados de escopo e estimativa.
 
-### 5.3 Registro das iterações efetivamente identificadas
-
-| Iteração/ciclo | Período real | Objetivo acordado | Trabalho comprometido no início | Entregas no período | Evidência |
-|---|---|---|---|---|---|
-| Iteração inicial proposta | **Não registrado** | Cadastro, recepção e vistoria básica; preparar token | **Recorte não confirmado** | Ver Seção 2, sem atribuir tudo a esta única iteração | Planejamento inicial e PRs |
-| Última iteração solicitada pelo professor | **A identificar pela equipe** | **A confirmar** | **A confirmar** | **A reconstruir pelas datas dos PRs e tarefas** | GitHub Projects + histórico de PRs |
-
-> **Ação de validação:** completar esta tabela após verificar as datas efetivas e a lista de tarefas que já estava planejada no início da última iteração. Não reconstruir “planejamento inicial” a partir de entregas conhecidas sem indicar que se trata de reconstituição retrospectiva.
+O recorte de 05 a 10/11 já utilizado no Burndown foi preservado. Não se deve apresentar esse recorte como a última iteração de todo o semestre, pois houve trabalho posterior.
 
 ---
 
-## 6. Burndown Chart — última iteração
+## 6. Burndown Chart — recorte de 05 a 10/11/2026
 
-**Situação:** dados históricos insuficientes para gerar um gráfico real neste momento. Esta seção registra o método adotado e os campos que faltam, em vez de inventar uma curva.
+O gráfico anteriormente incluído pela equipe utiliza a quantidade de entregas restantes, não pontos de história. Ele representa dois PRs integrados em 10/11: [#15 — Interface](https://github.com/Hemillio/triagio/pull/15) e [#16 — CI](https://github.com/Hemillio/triagio/pull/16).
 
-### 6.1 Critério de medição
+### 6.1 Critério e limites
 
-A equipe deverá utilizar **quantidade de tarefas restantes** se não existirem pontos de história aprovados. Se existirem estimativas consensuais documentadas, poderá utilizar **pontos restantes**, identificando claramente a unidade no gráfico.
+A linha ideal representa a distribuição linear de duas entregas durante o recorte. A linha observada considera a conclusão pelo merge de cada PR, ao final do dia. As datas de merge são verificáveis. O escopo comprometido no início e a inexistência de alterações de escopo durante esse período não foram confirmados por um registro independente de planejamento.
 
-A comparação deve partir de um **escopo inicial da iteração** e considerar a conclusão de cada tarefa na sua data efetiva. Tarefas adicionadas ou retiradas do escopo precisam ser registradas como mudanças de escopo.
+### 6.2 Tabela de apuração preservada
 
-### 6.2 Dados necessários
+| Data | Trabalho restante ideal | Trabalho restante observado | Entregas concluídas no dia |
+|---|---:|---:|---:|
+| 05/11/2026 | 2,0 | 2 | 0 |
+| 06/11/2026 | 1,6 | 2 | 0 |
+| 07/11/2026 | 1,2 | 2 | 0 |
+| 08/11/2026 | 0,8 | 2 | 0 |
+| 09/11/2026 | 0,4 | 2 | 0 |
+| 10/11/2026 | 0,0 | 0 | 2 |
 
-| Campo | Valor / evidência |
-|---|---|
-| Nome da última iteração | A confirmar |
-| Data de início | A confirmar |
-| Data de encerramento | A confirmar |
-| Unidade de medida | Tarefas restantes, caso não haja pontos formalizados |
-| Tarefas planejadas no início | A identificar |
-| Quantidade inicial de trabalho | A calcular com base no escopo confirmado |
-| Data de conclusão de cada tarefa | Consultar issues, PRs, commits e registros de review |
-| Adições/remoções de escopo | Registrar, se ocorreram |
+No último dia, o PR #15 foi integrado às 16h00 e o PR #16 às 20h01, no horário de Palmas.
 
-### 6.3 Tabela para apuração diária
-
-Preencher **uma linha por dia da iteração** após identificar o período real.
-
-| Data | Trabalho restante ideal | Trabalho restante observado | Tarefas concluídas no dia | Observação |
-|---|---:|---:|---:|---|
-| 05/11/2026 | 2,0 | 2 | 0 | Início da iteração |
-| 06/11/2026 | 1,6 | 2 | 0 | Nenhum PR integrado |
-| 07/11/2026 | 1,2 | 2 | 0 | Nenhum PR integrado |
-| 08/11/2026 | 0,8 | 2 | 0 | Nenhum PR integrado |
-| 09/11/2026 | 0,4 | 2 | 0 | Nenhum PR integrado |
-| 10/11/2026 | 0,0 | 0 | 2 | PR #15 às 16h e PR #16 às 20h01 |
-
-A linha **ideal** começa com o trabalho planejado e chega a zero ao final do período. A linha **observada** considera apenas os registros verificáveis de conclusão. Se sobrou trabalho, o valor final observado permanece acima de zero.
-
-### 6.4 Burndown chart da última iteração
-
-A última iteração considerada neste registro ocorreu de **05/11/2026 a 10/11/2026**.
-
-Nessa iteração, foram consideradas **2 entregas principais**:
-- **PR #15** — `feat(frontend): melhora navegacao, formularios e datas do Triagio`
-- **PR #16** — `ci: adiciona testes automatizados com GitHub Actions`
-
-O trabalho restante ideal foi distribuído ao longo dos dias da iteração, enquanto o trabalho restante observado permaneceu em **2** até o último dia, quando as duas entregas foram concluídas e integradas.
-
+### 6.3 Gráfico
 
 ```mermaid
 xychart-beta
-    title "Burndown - Ultima iteracao do Triagio"
-    x-axis "Dias da iteracao" ["05/11", "06/11", "07/11", "08/11", "09/11", "10/11"]
-    y-axis "Quantidade de tarefas pendentes" 0 --> 2
-    line "Ideal - Azul" [2, 1.6, 1.2, 0.8, 0.4, 0]
-    line "Observado - Verde" [2, 2, 2, 2, 2, 0]
+    title "Burndown - Recorte de 05 a 10/11/2026"
+    x-axis "Dias" ["05/11", "06/11", "07/11", "08/11", "09/11", "10/11"]
+    y-axis "Entregas restantes" 0 --> 2
+    line [2, 1.6, 1.2, 0.8, 0.4, 0]
+    line [2, 2, 2, 2, 2, 0]
 ```
 
+A primeira série é a ideal; a segunda é a observada. A observada mantém duas entregas pendentes até o último dia, quando ambas foram integradas. O gráfico preserva os dados do registro anterior; não mede o trabalho parcial dentro de cada PR. A tabela continua sendo a referência caso a renderização Mermaid não esteja disponível.
 
+---
 
 ## 7. Retrospectiva e próximos passos
 
 ### 7.1 Aspectos observáveis nas evidências
 
-- O desenvolvimento foi dividido por módulos e integrado por Pull Requests.
-- A equipe utilizou revisão de código antes de incorporar mudanças ao projeto.
-- Foram implementados testes automatizados e um workflow de CI no GitHub Actions.
-- O quadro Kanban foi criado para centralizar o acompanhamento das tarefas.
+- A divisão modular permitiu integrar clientes, agendamentos, vistorias e portal por PRs.
+- Testes automatizados e entrega contínua passaram a fazer parte do processo de integração.
+- A validação independente do pacote demonstrou o funcionamento dos cenários selecionados em outro ambiente.
+- O quadro de tarefas passou a registrar prioridades para o trabalho de encerramento.
 
-### 7.2 Dificuldades e pontos de melhoria documentais
+### 7.2 Dificuldades e oportunidades de melhoria
 
-- O planejamento original não foi acompanhado no próprio arquivo com atualização contínua das situações das histórias.
-- Datas efetivas e estimativas de esforço não foram registradas de maneira suficiente para produzir automaticamente o Burndown.
-- É necessário distinguir o histórico geral do repositório do escopo da última iteração.
+- A documentação de acompanhamento não foi atualizada continuamente em todos os momentos do projeto.
+- O planejamento de sprints e as estimativas não foram registrados de forma suficiente para calcular velocidade histórica.
+- A data prevista no plano de CD para a entrega integrada e a execução do roteiro não deve ser confundida com as datas observadas: a validação individual registrada ocorreu em 01/12.
+- A interface do portal, o controle de capacidade da agenda e as limitações de segurança precisam ser considerados conforme os requisitos e a decisão de escopo.
 
-### 7.3 Decisões pendentes de validação pelo grupo
+Estas são observações fundamentadas nos registros, não uma ata de retrospectiva efetivamente realizada pelos quatro integrantes. A discussão coletiva e suas decisões devem ser registradas separadamente quando confirmadas.
 
-- [ ] Confirmar as datas e o escopo da última iteração.
-- [ ] Identificar a conclusão diária das tarefas dessa iteração.
-- [ ] Validar e inserir o Burndown Chart real.
-- [ ] Confirmar situações e responsáveis atuais no GitHub Projects.
-- [ ] Registrar uma retrospectiva efetivamente discutida entre os quatro integrantes.
-- [ ] Definir e executar a tarefa de CD, se exigida na disciplina.
-- [ ] Revisar segurança, implantação e demonstração final com dados fictícios.
+### 7.3 Checklist de encerramento
+
+| Atividade | Situação na data de referência |
+|---|---|
+| Implementar CI/CD e encerrar Issue #22 | Concluída |
+| Validar o pacote no roteiro individual de Danilo e integrar evidências | Concluída — PR #28 |
+| Revisar e integrar a atualização do setup-python | Concluída — PR #29; pipeline posterior aprovado |
+| Registrar revisão de segurança | Realizada pela Kauane; validação e fechamento da Issue #17 pendentes |
+| Documentar implementação | PR #30 aberto; revisão, merge e fechamento da Issue #18 pendentes |
+| Priorizar backlog | Classificação registrada no quadro; confirmação de escopo e formalização documental em andamento |
+| Confirmar validação individual de clientes e histórico | A confirmar pela responsável |
+| Selecionar pacote aprovado para apresentação e realizar ensaio completo | Pendente de confirmação da equipe |
+| Confirmar Review Parcial e registrar retrospectiva real | A confirmar pela equipe |
+
+A situação deverá ser atualizada conforme novas evidências forem integradas. Não são atribuídos pontos, notas, prazos novos ou conclusões formais de tarefas sem confirmação.
 
 ---
 
 ## 8. Evidências e links de consulta
 
-- **Repositório:** <https://github.com/Hemillio/triagio>
-- **Pull Requests:** <https://github.com/Hemillio/triagio/pulls?q=is%3Apr>
-- **Quadro Kanban:** <https://github.com/users/Hemillio/projects/1>
-- **GitHub Actions:** <https://github.com/Hemillio/triagio/actions>
-- **Documento de processo:** [PROCESSO.md](PROCESSO.md)
-- **Requisitos e histórias:** [REQUISITOS.md](REQUISITOS.md)
-- **Contribuição e revisão:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- [Repositório](https://github.com/Hemillio/triagio) e [Pull Requests](https://github.com/Hemillio/triagio/pulls?q=is%3Apr)
+- [Quadro Kanban](https://github.com/users/Hemillio/projects/1) e [Priority board](https://github.com/users/Hemillio/projects/1/views/2)
+- [GitHub Actions](https://github.com/Hemillio/triagio/actions)
+- [PROCESSO.md](PROCESSO.md), [REQUISITOS.md](REQUISITOS.md), [BACKLOG.md](BACKLOG.md) e [CONTRIBUTING.md](CONTRIBUTING.md)
+- [CD.md](CD.md), [GUIA_CD_LOCAL.md](GUIA_CD_LOCAL.md) e [VALIDACAO_CD.md](docs/validacao-cd/VALIDACAO_CD.md)
+- [Documentação técnica proposta — PR #30](https://github.com/Hemillio/triagio/pull/30)
 
-**Nota de integridade documental:** esta versão reúne o planejamento visível nos registros fornecidos pelo grupo e a evolução conhecida até 17/11/2026. Antes de mesclar na `main`, conferir no GitHub a correspondência exata dos PRs, as datas efetivas, a autoria e eventuais mudanças posteriores. Os campos não comprovados permanecem identificados como pendentes, em vez de apresentados como fatos.
+**Nota de integridade documental:** este registro consolida as evidências disponíveis até 02/12/2026. Preserva o planejamento inicial e o recorte histórico do Burndown, distingue entregas integradas de pendências e não afirma a realização de reuniões ou avaliações sem comprovação.

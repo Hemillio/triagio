@@ -85,7 +85,7 @@ Crie ou atualize as tabelas e inicie o servidor de desenvolvimento:
 
 ```bash
 flask --app run.py db upgrade
-flask --app run.py run --debug
+flask --app run.py --no-debug run --host 127.0.0.1 --no-debugger --no-reload
 ```
 
 Abra <http://127.0.0.1:5000> no navegador. Para interromper o servidor, pressione `Ctrl+C` no terminal.
@@ -125,6 +125,9 @@ Faça cópias de segurança desses arquivos se precisar preservar dados locais. 
 - [`ITERACOES.md`](ITERACOES.md) e [`PROCESSO.md`](PROCESSO.md): planejamento e processo de desenvolvimento.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): fluxo de branches, pull requests e revisão.
 - [`diagrams/`](diagrams/): diagramas do projeto.
+- [`BACKLOG.md`](BACKLOG.md): priorização, pendências e decisões de escopo.
+- [`CD.md`](CD.md) e [`GUIA_CD_LOCAL.md`](GUIA_CD_LOCAL.md): entrega contínua e execução do pacote.
+- [`VALIDACAO_CD.md`](docs/validacao-cd/VALIDACAO_CD.md): relatório e evidências da validação funcional.
 
 ## Equipe
 
