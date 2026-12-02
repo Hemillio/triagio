@@ -119,6 +119,7 @@ Faça cópias de segurança desses arquivos se precisar preservar dados locais. 
 
 ## Documentação do projeto
 
+- [`IMPLEMENTACAO.md`](IMPLEMENTACAO.md): documentação técnica da implementação efetiva do sistema.
 - [`REQUISITOS.md`](REQUISITOS.md): histórias, prioridades e critérios de aceitação.
 - [`ARQUITETURA.md`](ARQUITETURA.md) e [`PROJETO.md`](PROJETO.md): módulos, integração e decisões de projeto.
 - [`contrato/`](contrato/): contratos dos módulos.
