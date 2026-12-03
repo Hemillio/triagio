@@ -267,58 +267,68 @@ xychart-beta
 
 A primeira série é a ideal; a segunda é a observada. A observada mantém duas entregas pendentes até o último dia, quando ambas foram integradas. O gráfico preserva os dados do registro anterior; não mede o trabalho parcial dentro de cada PR. A tabela continua sendo a referência caso a renderização Mermaid não esteja disponível.
 
-### 6.4 Burndown complementar — atividades rastreáveis de encerramento (12/11 a 03/12/2026)
+### 6.4 Burndown complementar — PRs integrados e commits (19/11 a 03/12/2026)
 
-O recorte original de 05 a 10/11 é preservado nas seções 6.1–6.3. Este segundo gráfico complementa o acompanhamento com uma **reconstrução retrospectiva** de três issues abertas em 12/11, ainda consultáveis no GitHub, relacionadas ao encerramento acadêmico. Não representa todas as tarefas do projeto, nem comprova que houve uma sprint formalmente iniciada nessa data.
+Para representar um conjunto mais amplo do trabalho realizado perto do encerramento, este acompanhamento utiliza o histórico de **Pull Requests integrados à `main`** entre **19/11/2026 e 03/12/2026**, considerando as datas locais de Palmas (UTC−3). O recorte de 05 a 10/11 permanece preservado nas seções 6.1–6.3.
 
-| Item rastreável | Responsável | Abertura (Palmas) | Fechamento (Palmas) | Evidências |
-|---|---|---|---|---|
-| Issue #17 — Segurança e privacidade | Kauane | 12/11/2026 08h56 | 02/12/2026 18h01 | [Issue #17](https://github.com/Hemillio/triagio/issues/17); revisão e complementação registradas; aprovação de Hemillio via WhatsApp |
-| Issue #18 — Documentação da implementação | Danilo | 12/11/2026 09h03 | 02/12/2026 17h24 | [Issue #18](https://github.com/Hemillio/triagio/issues/18); [PR #30](https://github.com/Hemillio/triagio/pull/30) |
-| Issue #22 — Entrega contínua (CD) | João | 12/11/2026 09h54 | 01/12/2026 14h11 | [Issue #22](https://github.com/Hemillio/triagio/issues/22); [PR #26](https://github.com/Hemillio/triagio/pull/26) |
+**Resultado do intervalo:** foram integrados **10 PRs** (#24, #25, #26, #28, #29, #30, #31, #32, #33 e #34), além de constarem **29 commits** no histórico da `main` nesse período, **incluindo os commits de merge**. O PR #27 foi fechado sem merge e não é contabilizado como entrega integrada.
 
-**Método de apuração:**
+Este burndown é uma **reconstrução retrospectiva**: os dez PRs foram selecionados por terem sido integrados no intervalo, e não porque existia um compromisso formal de entregá-los todos já em 19/11. A linha ideal é apenas uma comparação linear hipotética. Não se deve interpretar o gráfico como medição de horas trabalhadas ou de produtividade individual.
 
-- Unidade: quantidade de issues abertas dentro deste conjunto fixo, sem pesos ou pontos de história. Não se somam os PRs vinculados às issues, evitando dupla contagem.
-- Linha observada: três issues abertas ao final de 12/11. Para cada dia civil seguinte, no fuso de Palmas (UTC−3), subtrai-se a quantidade de issues formalmente encerradas naquele dia. Um fechamento não prova, por si só, cumprimento integral da definição de pronto.
-- Linha de referência: redução linear de três a zero entre 12/11 e 26/11 (14 dias decorridos), adotando a duração de duas semanas prevista em [PROCESSO.md](PROCESSO.md). Para o dia de índice `d`, a referência é `max(0, 3 × (1 − d/14))`. Após 26/11, permanece em zero. Essa linha é **teórica**, não um compromisso de prazo comprovado para as três issues; não deve ser confundida com o prazo específico do CD.
-- O período termina em 03/12, data da consolidação acadêmica, permitindo observar o saldo zero após o último fechamento. A escala diária inclui fins de semana; não há registro de capacidade ou calendário de trabalho para ponderar os dias.
+#### 6.4.1 Burndown — PRs restantes
 
-| Data | Referência teórica | Issues restantes observadas | Issues encerradas no dia | Identificação |
-|---|---:|---:|---:|---|
-| 12/11/2026 | 3,00 | 3 | 0 | — |
-| 13/11/2026 | 2,79 | 3 | 0 | — |
-| 14/11/2026 | 2,57 | 3 | 0 | — |
-| 15/11/2026 | 2,36 | 3 | 0 | — |
-| 16/11/2026 | 2,14 | 3 | 0 | — |
-| 17/11/2026 | 1,93 | 3 | 0 | — |
-| 18/11/2026 | 1,71 | 3 | 0 | — |
-| 19/11/2026 | 1,50 | 3 | 0 | — |
-| 20/11/2026 | 1,29 | 3 | 0 | — |
-| 21/11/2026 | 1,07 | 3 | 0 | — |
-| 22/11/2026 | 0,86 | 3 | 0 | — |
-| 23/11/2026 | 0,64 | 3 | 0 | — |
-| 24/11/2026 | 0,43 | 3 | 0 | — |
-| 25/11/2026 | 0,21 | 3 | 0 | — |
-| 26/11/2026 | 0,00 | 3 | 0 | — |
-| 27/11/2026 | 0,00 | 3 | 0 | — |
-| 28/11/2026 | 0,00 | 3 | 0 | — |
-| 29/11/2026 | 0,00 | 3 | 0 | — |
-| 30/11/2026 | 0,00 | 3 | 0 | — |
-| 01/12/2026 | 0,00 | 2 | 1 | #22 |
-| 02/12/2026 | 0,00 | 0 | 2 | #18, #17 |
-| 03/12/2026 | 0,00 | 0 | 0 | — |
+- **Unidade:** número de PRs do conjunto de dez que ainda não tinham sido integrados ao fim de cada dia.
+- **Linha ideal (primeira):** redução linear hipotética de 10 a 0 entre 19/11 e 03/12, calculada como `10 × (1 − d/14)`, em que `d` é o número de dias transcorridos desde 19/11.
+- **Linha observada (segunda):** saldo real após cada merge; não reduz por commits isolados nem por PR fechado sem integração.
+- O eixo horizontal apresenta **15 dias**, com rótulos alternados para evitar sobreposição. Todos os dias estão representados nas duas séries.
 
 ```mermaid
 xychart-beta
-    title "Burndown complementar - Issues de encerramento"
-    x-axis "Data" ["12/11", "13/11", "14/11", "15/11", "16/11", "17/11", "18/11", "19/11", "20/11", "21/11", "22/11", "23/11", "24/11", "25/11", "26/11", "27/11", "28/11", "29/11", "30/11", "01/12", "02/12", "03/12"]
-    y-axis "Issues restantes" 0 --> 3
-    line [3, 2.79, 2.57, 2.36, 2.14, 1.93, 1.71, 1.5, 1.29, 1.07, 0.86, 0.64, 0.43, 0.21, 0, 0, 0, 0, 0, 0, 0, 0]
-    line [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 0, 0]
+    title "Burndown de PRs integrados - 19/11 a 03/12"
+    x-axis "Data" ["19/11", "", "21/11", "", "23/11", "", "25/11", "", "27/11", "", "29/11", "", "01/12", "", "03/12"]
+    y-axis "PRs restantes" 0 --> 10
+    line [10, 9.29, 8.57, 7.86, 7.14, 6.43, 5.71, 5, 4.29, 3.57, 2.86, 2.14, 1.43, 0.71, 0]
+    line [10, 10, 10, 10, 8, 7, 7, 7, 7, 7, 7, 7, 6, 2, 0]
 ```
 
-A primeira série é a referência teórica; a segunda é a quantidade observada de issues restantes ao final de cada dia. A tabela é a referência caso o gráfico não seja renderizado. Os valores fracionários da linha teórica são apenas uma interpolação; o saldo observado é sempre inteiro.
+#### 6.4.2 Registro diário: merges e commits
+
+| Data (Palmas) | PRs integrados no dia | PRs ainda não integrados | Commits na `main` no dia* |
+|---|---|---:|---:|
+| 19/11 | — | 10 | 0 |
+| 20/11 | — | 10 | 0 |
+| 21/11 | — | 10 | 0 |
+| 22/11 | — | 10 | 0 |
+| 23/11 | #24 e #25 | 8 | 5 |
+| 24/11 | #26 | 7 | 5 |
+| 25/11 | — | 7 | 0 |
+| 26/11 | — | 7 | 0 |
+| 27/11 | — | 7 | 0 |
+| 28/11 | — | 7 | 0 |
+| 29/11 | — | 7 | 0 |
+| 30/11 | — | 7 | 0 |
+| 01/12 | #28 | 6 | 5 |
+| 02/12 | #29, #30, #31 e #32 | 2 | 8 |
+| 03/12 | #33 e #34 | 0 | 6 |
+| **Total** | **10 PRs integrados** | **0** | **29 commits** |
+
+*A contagem considera os commits alcançáveis na `main` cujo registro de data cai no dia local indicado, **incluindo merges**. Não deve ser somada à quantidade de PRs para obter um suposto total de tarefas, pois ambos podem representar o mesmo trabalho. Essas datas não medem necessariamente quando cada alteração foi escrita ou o esforço gasto. O gráfico tampouco inclui trabalho não integrado à `main` no recorte.*
+
+#### 6.4.3 Atividade de commits no mesmo período
+
+Este segundo gráfico complementa o burndown: mostra em quais dias houve integração de commits no histórico da `main` no intervalo analisado. **Não é outro burndown**, porque mostra atividade diária, e não trabalho restante.
+
+```mermaid
+xychart-beta
+    title "Commits no historico da main - 19/11 a 03/12"
+    x-axis "Data" ["19/11", "", "21/11", "", "23/11", "", "25/11", "", "27/11", "", "29/11", "", "01/12", "", "03/12"]
+    y-axis "Commits no dia" 0 --> 8
+    bar [0, 0, 0, 0, 5, 5, 0, 0, 0, 0, 0, 0, 5, 8, 6]
+```
+
+**Interpretação:** os PRs foram integrados principalmente em 23–24/11 e 01–03/12, com maior concentração no fechamento do período. Dias com zero commits na `main` não comprovam ausência de desenvolvimento: o trabalho pode ter ocorrido em branches, revisão, testes, documentação ou preparação de entregas antes do merge. **O conjunto histórico das três issues de encerramento (#17, #18 e #22) é diferente do conjunto de PRs aqui representado**; seu fechamento é tratado nas seções de segurança, CD e checklist, e não somado ao burndown.
+
+**Fontes:** [PRs integrados](https://github.com/Hemillio/triagio/pulls?q=is%3Apr+is%3Amerged) e [histórico de commits da `main`](https://github.com/Hemillio/triagio/commits/main/), consultados para o recorte local de 19/11 a 03/12/2026.
 
 ### 6.5 Comparação com o cronograma documentado do CD
 
@@ -337,17 +347,18 @@ O pipeline seguro foi integrado antes da meta de 26/11. As evidências identific
 
 As antigas issues #19 (controle de capacidade), #20 (entrega do veículo) e #21 (melhorias restantes de interface) foram excluídas do GitHub. Conforme confirmação de Hemillio via WhatsApp, essas evoluções ficaram fora do escopo acadêmico atual. A decisão está registrada em [BACKLOG.md](BACKLOG.md) e [REQUISITOS.md](REQUISITOS.md).
 
-Como o histórico completo dessas issues não está disponível, não foram incluídas no conjunto fixo das três issues rastreáveis. Não se atribuem datas de retirada não comprovadas, nem se contabiliza a exclusão como entrega concluída. Os critérios CA-02.3 e CA-02.4 continuam não atendidos; os requisitos originais são preservados.
+Como o histórico completo dessas issues não está disponível, sua exclusão não é contada como entrega integrada no burndown de PRs da seção 6.4. Não se atribuem datas de retirada não comprovadas, nem se contabiliza a exclusão como implementação concluída. Os critérios CA-02.3 e CA-02.4 continuam não atendidos; os requisitos originais são preservados.
 
 ### 6.7 Análise dos resultados e limites do acompanhamento
 
-- No recorte original, as duas entregas foram integradas no último dia (10/11).
-- No recorte complementar, as três issues ainda estavam abertas em 26/11 (fim da referência teórica). Uma foi encerrada em 01/12 e duas em 02/12. O saldo formal desse conjunto chegou a zero seis dias corridos após 26/11.
-- A concentração de fechamentos no fim do período não significa ausência de trabalho antes dessas datas. O merge do CD em 24/11 e a análise inicial de segurança registrada nessa mesma data, no horário de Palmas, são exemplos de progresso anterior ao fechamento.
-- O encerramento formal das três issues não representa a conclusão de todas as histórias, atividades ou critérios de aceitação. As entregas posteriores incluem validações complementares e a consolidação documental no [PR #33](https://github.com/Hemillio/triagio/pull/33), integrado em 03/12; a [CI/CD subsequente](https://github.com/Hemillio/triagio/actions/runs/47030198519) foi aprovada.
-- Os gráficos não medem produtividade individual, esforço restante ou velocidade em pontos de história. A falta de estimativas e limites de sprint confirmados impede reconstruir um Burndown integral do semestre sem hipóteses adicionais.
+- No recorte original (05 a 10/11), os dois PRs acompanhados foram integrados no último dia; esse gráfico foi preservado como registro histórico.
+- No recorte complementar (19/11 a 03/12), **10 PRs** foram integrados, além de constarem **29 commits**, incluindo merges, no histórico da `main`. O saldo observado do conjunto de PRs chegou a zero em 03/12.
+- Houve merges em 23 e 24/11 e posteriormente entre 01 e 03/12. A concentração de integrações no fim **não significa ausência de trabalho nos demais dias**; commits integrados e datas de merge não equivalem à duração do esforço.
+- O acompanhamento dos dez PRs não substitui o registro das issues #17, #18 e #22. As três foram formalmente fechadas em 01–02/12, mas seu fechamento não deve ser somado aos PRs como se fossem outras entregas independentes.
+- O PR #27 foi fechado sem merge e não integra a contagem. As antigas issues #19, #20 e #21 foram retiradas do escopo atual, **sem contabilizar sua exclusão como trabalho implementado**.
+- Os gráficos não medem produtividade individual, horas trabalhadas, velocidade em pontos de história ou cumprimento integral de todos os critérios de aceitação. Não há registro suficiente de escopo e estimativas previamente acordados para reconstruir um burndown formal de toda a sprint.
 
-Para futuras iterações, recomenda-se registrar antes do início o escopo, a data-limite, a unidade de medida e as estimativas consensuais (quando adotadas), atualizando o saldo diariamente. Adições, retiradas e mudanças de prazo devem ser registradas separadamente, preservando a linha-base. Esta recomendação é uma oportunidade de melhoria baseada nas evidências, não uma ata de retrospectiva realizada pela equipe.
+Para próximas iterações, recomenda-se registrar antes do início o conjunto de tarefas comprometidas, a data-limite, a unidade de medida e as estimativas consensuais, atualizando o saldo diariamente e documentando adições, retiradas e mudanças de prazo. Esta recomendação não equivale a uma ata de retrospectiva efetivamente realizada pela equipe.
 
 ---
 
