@@ -3,7 +3,7 @@
 > **Registro de planejamento, execução e acompanhamento**\
 > **Disciplina:** Engenharia de Software — UFT\
 > **Equipe:** Hemillio, Kauane, Danilo e João\
-> **Atualização documental:** 02/12/2026
+> **Atualização documental:** 03/12/2026
 >
 > **Como ler este documento:** a Seção 1 preserva o planejamento inicial proposto; as seções seguintes registram entregas e evidências posteriores. O planejamento inicial não deve ser interpretado como a situação atual. Datas de sprint, pontos de esforço e resultados de avaliações não registrados não foram inventados.
 
@@ -87,12 +87,12 @@ O arquivo inicial deixava por preencher: histórias planejadas e concluídas, po
 
 ## 2. Execução — situação das histórias de usuário
 
-> Atualização baseada no histórico de PRs e nos registros disponíveis em 02/12/2026, tomando o commit [`43b3e8b`](https://github.com/Hemillio/triagio/commit/43b3e8bc98edf4145baad71909946f31b1473a4a) como referência da `main`. Implementação técnica não implica aprovação integral dos requisitos nem avaliação formal pelo professor.
+> Consolidação baseada no histórico de PRs, relatórios e confirmações disponíveis em 03/12/2026, tomando o commit [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e) como versão de código selecionada para apresentação. Implementação técnica não implica aprovação integral dos requisitos nem avaliação formal pelo professor.
 
 | História | Responsável principal | Situação técnica | Evidências no GitHub |
 |---|---|---|---|
 | HU-01 — Cadastro de clientes e veículos | Kauane | Implementada | [PR #6](https://github.com/Hemillio/triagio/pull/6), [#7](https://github.com/Hemillio/triagio/pull/7), [#9](https://github.com/Hemillio/triagio/pull/9) |
-| HU-02 — Agendamento de recepção | Hemillio | Implementação básica; critérios de conflito/capacidade pendentes | [PR #8](https://github.com/Hemillio/triagio/pull/8), [Issue #19](https://github.com/Hemillio/triagio/issues/19) |
+| HU-02 — Agendamento de recepção | Hemillio | Implementação básica; critérios de conflito/capacidade pendentes | [PR #8](https://github.com/Hemillio/triagio/pull/8), antiga Issue #19 (excluída; fora do escopo atual) |
 | HU-03 — Checklist e finalização da vistoria | Danilo | Implementada | [PR #10](https://github.com/Hemillio/triagio/pull/10) |
 | HU-04 — Fotografias da vistoria | Danilo | Implementada | [PR #14](https://github.com/Hemillio/triagio/pull/14) |
 | HU-05 — Histórico de vistorias | Kauane | Implementada | [PR #13](https://github.com/Hemillio/triagio/pull/13) |
@@ -114,7 +114,10 @@ As evidências de execução funcional e os limites da cobertura são apresentad
 | Empacotamento e validação segura do CD | [PR #25](https://github.com/Hemillio/triagio/pull/25), [#26](https://github.com/Hemillio/triagio/pull/26); [Issue #22](https://github.com/Hemillio/triagio/issues/22) encerrada |
 | Validação funcional e relatório | [PR #28](https://github.com/Hemillio/triagio/pull/28), integrado em 01/12 |
 | Atualização da action de configuração do Python | [PR #29](https://github.com/Hemillio/triagio/pull/29), revisado por Danilo e integrado em 02/12 |
-| Documentação técnica da implementação | [PR #30](https://github.com/Hemillio/triagio/pull/30), aberto e aguardando revisão na data de referência |
+| Documentação técnica da implementação | [PR #30](https://github.com/Hemillio/triagio/pull/30), aprovado por Hemillio e integrado em 02/12 |
+| Backlog, iterações e requisitos | [PR #31](https://github.com/Hemillio/triagio/pull/31), aprovado por Kauane e integrado em 02/12 |
+| Validação final do CI/CD | [PR #32](https://github.com/Hemillio/triagio/pull/32), aprovado por Kauane e Hemillio e integrado em 02/12 |
+| Relatório de demonstração e simplificação visual | Commit [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e) diretamente na `main`; CI/CD aprovada |
 
 O PR #27 foi fechado sem merge e não é contabilizado como contribuição integrada. O histórico de PRs não permite inferir automaticamente a data de conclusão de cada história inteira.
 
@@ -131,7 +134,7 @@ O PR #27 foi fechado sem merge e não é contabilizado como contribuição integ
 | [Execução 46697504594 — commit 653edc5](https://github.com/Hemillio/triagio/actions/runs/46697504594) | CI e pacote aprovados; 33 testes registrados no relatório de validação |
 | [Execução 46957563351 — commit 43b3e8b](https://github.com/Hemillio/triagio/actions/runs/46957563351) | Jobs de testes e validação do pacote concluídos com sucesso; Artifact publicado |
 
-A execução mais recente citada está associada ao Artifact `triagio-43b3e8bc98edf4145baad71909946f31b1473a4a`, com expiração registrada para 09/12/2026 às 16h56 (horário de Palmas). Não é uma seleção definitiva do pacote da apresentação: João e Hemillio deverão verificar o commit aprovado escolhido após as integrações necessárias. Ver [CD.md](CD.md) e [GUIA_CD_LOCAL.md](GUIA_CD_LOCAL.md).
+A execução [47022055003](https://github.com/Hemillio/triagio/actions/runs/47022055003) da versão escolhida [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e) registrou 33 testes aprovados em 2,22 s, sucesso do job de validação e publicação do Artifact `triagio-0814edbf1d63b55bd838f5edc8a40b2a56267b3e`. A expiração informada é 09/12/2026 às 23h44 (horário de Palmas). Hemillio confirmou a seleção dessa versão de código. Ver [CD.md](CD.md) e [ENTREGA_CICD.md](docs/validacao-final/ENTREGA_CICD.md).
 
 ### 2.3 Validação funcional do pacote
 
@@ -147,13 +150,13 @@ Em 01/12/2026, Danilo executou uma validação independente em Fedora 44, Python
 
 Foram verificados cadastro, vistoria, checklist, restrições de fotografias, finalização e bloqueios posteriores, integração com histórico, portal por token, laudo e agenda. O [relatório integrado pelo PR #28](docs/validacao-cd/VALIDACAO_CD.md) contém os resultados observados, o ambiente, a identificação do pacote e as evidências.
 
-O relatório não comprova uma auditoria integral de segurança, todos os limites de fronteira, concorrência ou a validação individual de todos os integrantes. O ensaio da versão selecionada para a apresentação permanece a confirmar.
+O relatório não comprova uma auditoria integral de segurança, todos os limites de fronteira, concorrência ou a validação individual de todos os integrantes. O ensaio posterior de um Artifact em Windows foi confirmado por Hemillio via WhatsApp. O SHA do ZIP efetivamente extraído não foi informado nessa confirmação; ver [DEMONSTRACAO.md](docs/validacao-final/DEMONSTRACAO.md).
 
 ### 2.4 Revisão de segurança e privacidade
 
 Kauane registrou na [Issue #17](https://github.com/Hemillio/triagio/issues/17#issuecomment-7149813626), em 24/11/2026 às 22h39 (horário de Palmas), que analisou as condições de segurança e considerou desnecessárias proteções adicionais para o cenário acadêmico local com dados fictícios. Solicitou validação de Hemillio para encerrar a issue.
 
-O README e o CD documentam a ausência de login interno e de CSRF; o README também informa a inexistência de expiração e revogação de tokens. A validação posterior identificou a presença do menu administrativo no portal. Esse ponto deve ser considerado na complementação da análise. A issue permanece aberta na data de referência; não se deve interpretar a revisão como certificação de segurança ou autorização para implantação pública.
+O README e o CD documentam a ausência de login interno e de CSRF; o README também informa a inexistência de expiração e revogação de tokens. A validação posterior identificou a presença do menu administrativo no portal. Em 02/12, a issue foi encerrada pela Kauane; a [validação complementar](https://github.com/Hemillio/triagio/issues/17#issuecomment-7362436460) registrou 10 testes aprovados em 2,72 s e verificações de cadastro e histórico, recomendando manter o menu no escopo local. Hemillio confirmou e aprovou a revisão via WhatsApp. Na consulta de consolidação, a aprovação ainda não constava como comentário dele na issue. Não se deve interpretar a revisão como certificação de segurança ou autorização para implantação pública.
 
 ---
 
@@ -195,7 +198,7 @@ Na visualização [Priority board](https://github.com/users/Hemillio/projects/1/
 
 Também havia 18 cartões em Done, sem prioridade definida. A Issue #21 não aparecia no quadro observado. A contagem de 23 cartões é histórica e não equivale a 23 histórias de usuário. O merge do PR #29 ocorreu posteriormente à captura.
 
-As justificativas, responsáveis e decisões de escopo estão em [BACKLOG.md](BACKLOG.md). A classificação das melhorias futuras é provisória até confirmação do grupo; os critérios originais dos requisitos permanecem válidos.
+As justificativas, responsáveis e decisões de escopo estão em [BACKLOG.md](BACKLOG.md). Hemillio confirmou via WhatsApp que as funcionalidades restantes das antigas issues #19, #20 e #21 ficam fora do escopo atual. Os três registros foram excluídos do GitHub (HTTP 410), não concluídos por implementação. As issues #17, #18 e #22 estão fechadas. Nenhum PR ou issue estava aberto na consulta anterior a esta consolidação; o estado final do quadro Projects ainda precisa ser conferido. Os critérios originais permanecem válidos.
 
 ---
 
@@ -219,7 +222,8 @@ Os Pull Requests, commits e registros do GitHub Actions documentam o trabalho en
 | 05 a 10/11/2026 | Recorte de duas entregas usado no Burndown; merges de interface e CI em 10/11 | PRs #15 e #16, Seção 6 |
 | 17 a 24/11/2026 | Atualização de documentação e integração do CD seguro | PRs #23, #24, #25 e #26 |
 | 01/12/2026 | Correções de cadastro e datas; validação funcional local, relatório integrado e Issue #22 encerrada | Commits 19b7932 e 653edc5; PR #28; Issue #22 |
-| 02/12/2026 | Priorização do backlog, publicação da documentação técnica e revisão/integração da atualização da CI | Priority board, PRs #29 e #30 |
+| 02/12/2026 | Priorização, documentação técnica e de gestão, atualização da CI, revisão de segurança, validações complementares e simplificação da interface | PRs #29–#32; Issue #17; commit [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e) (datas locais de Palmas) |
+| 03/12/2026 | Consolidação das evidências e registro das confirmações de escopo e demonstração | [BACKLOG.md](BACKLOG.md), [DEMONSTRACAO.md](docs/validacao-final/DEMONSTRACAO.md), [ENTREGA_CICD.md](docs/validacao-final/ENTREGA_CICD.md) |
 
 ### 5.2 Limites do registro de iterações
 
@@ -290,11 +294,13 @@ Estas são observações fundamentadas nos registros, não uma ata de retrospect
 | Implementar CI/CD e encerrar Issue #22 | Concluída |
 | Validar o pacote no roteiro individual de Danilo e integrar evidências | Concluída — PR #28 |
 | Revisar e integrar a atualização do setup-python | Concluída — PR #29; pipeline posterior aprovado |
-| Registrar revisão de segurança | Realizada pela Kauane; validação e fechamento da Issue #17 pendentes |
-| Documentar implementação | PR #30 aberto; revisão, merge e fechamento da Issue #18 pendentes |
-| Priorizar backlog | Classificação registrada no quadro; confirmação de escopo e formalização documental em andamento |
-| Confirmar validação individual de clientes e histórico | A confirmar pela responsável |
-| Selecionar pacote aprovado para apresentação e realizar ensaio completo | Pendente de confirmação da equipe |
+| Registrar revisão de segurança | Issue #17 fechada; análise e complementação registradas; aprovada por Hemillio via WhatsApp |
+| Documentar implementação | Concluída — PR #30 aprovado e integrado; Issue #18 encerrada |
+| Priorizar backlog | Formalizado no PR #31; escopo confirmado por Hemillio via WhatsApp |
+| Confirmar validação individual de clientes e histórico | Confirmada no comentário da Kauane na Issue #17; 10 testes aprovados |
+| Selecionar pacote aprovado para apresentação e realizar ensaio | Versão 0814edb escolhida; ensaio de Artifact extraído em Windows confirmado por Hemillio; SHA do ZIP ensaiado não informado |
+| Validar portal, laudo e CD | Concluída conforme relatório do PR #32 e CI/CD da versão escolhida |
+| Revisar consolidação documental e conferir Kanban final | A realizar após esta contribuição |
 | Confirmar Review Parcial e registrar retrospectiva real | A confirmar pela equipe |
 
 A situação deverá ser atualizada conforme novas evidências forem integradas. Não são atribuídos pontos, notas, prazos novos ou conclusões formais de tarefas sem confirmação.
@@ -308,6 +314,7 @@ A situação deverá ser atualizada conforme novas evidências forem integradas.
 - [GitHub Actions](https://github.com/Hemillio/triagio/actions)
 - [PROCESSO.md](PROCESSO.md), [REQUISITOS.md](REQUISITOS.md), [BACKLOG.md](BACKLOG.md) e [CONTRIBUTING.md](CONTRIBUTING.md)
 - [CD.md](CD.md), [GUIA_CD_LOCAL.md](GUIA_CD_LOCAL.md) e [VALIDACAO_CD.md](docs/validacao-cd/VALIDACAO_CD.md)
-- [Documentação técnica proposta — PR #30](https://github.com/Hemillio/triagio/pull/30)
+- [Documentação técnica integrada — PR #30](https://github.com/Hemillio/triagio/pull/30)
+- [Validação final do CI/CD](docs/validacao-final/ENTREGA_CICD.md) e [demonstração](docs/validacao-final/DEMONSTRACAO.md)
 
-**Nota de integridade documental:** este registro consolida as evidências disponíveis até 02/12/2026. Preserva o planejamento inicial e o recorte histórico do Burndown, distingue entregas integradas de pendências e não afirma a realização de reuniões ou avaliações sem comprovação.
+**Nota de integridade documental:** este registro consolida as evidências disponíveis até 03/12/2026, incluindo os relatos de encerramento transmitidos por WhatsApp. Preserva o planejamento inicial e o recorte histórico do Burndown, distingue entregas integradas de pendências e não afirma a realização de reuniões ou avaliações sem comprovação.

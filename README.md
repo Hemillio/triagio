@@ -115,7 +115,14 @@ Faça cópias de segurança desses arquivos se precisar preservar dados locais. 
 - A área interna não exige login e os formulários ainda não têm proteção CSRF.
 - Os links de acompanhamento usam um token secreto na URL; o sistema não oferece expiração ou revogação do token.
 - Fotos e laudos são armazenados no disco local. Hospedagem, armazenamento externo e política de backup não estão configurados.
+- O portal compartilha o menu interno; a agenda não possui controle de capacidade e o fluxo de entrega do veículo não foi implementado.
 - Use apenas dados fictícios nesta versão acadêmica local.
+
+## Versão de apresentação
+
+O código selecionado para demonstração acadêmica local é [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e), aprovado por Hemillio via WhatsApp. A [execução 47022055003](https://github.com/Hemillio/triagio/actions/runs/47022055003) registrou 33 testes aprovados e publicou o Artifact `triagio-0814edbf1d63b55bd838f5edc8a40b2a56267b3e`, com retenção informada até 09/12/2026 às 23h44 (horário de Palmas). A versão pode ser obtida por essa execução enquanto o Artifact estiver disponível. As atualizações exclusivamente documentais posteriores não alteram o código selecionado.
+
+A revisão de segurança foi aprovada para uso local com dados fictícios. As evoluções restantes de capacidade dos agendamentos, entrega do veículo e interface ficaram fora do escopo atual. Isso não altera os requisitos originais nem autoriza disponibilização pública.
 
 ## Documentação do projeto
 
@@ -129,6 +136,9 @@ Faça cópias de segurança desses arquivos se precisar preservar dados locais. 
 - [`BACKLOG.md`](BACKLOG.md): priorização, pendências e decisões de escopo.
 - [`CD.md`](CD.md) e [`GUIA_CD_LOCAL.md`](GUIA_CD_LOCAL.md): entrega contínua e execução do pacote.
 - [`VALIDACAO_CD.md`](docs/validacao-cd/VALIDACAO_CD.md): relatório e evidências da validação funcional.
+
+- [`DEMONSTRACAO.md`](docs/validacao-final/DEMONSTRACAO.md): ensaio em Windows e confirmação de encerramento.
+- [`ENTREGA_CICD.md`](docs/validacao-final/ENTREGA_CICD.md): validação do CI/CD, portal e laudo; identificação do pacote escolhido.
 
 ## Equipe
 

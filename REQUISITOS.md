@@ -120,7 +120,7 @@ O detalhamento das rotas, dos campos e das validações do módulo de vistoria e
 
 ## 9. Acompanhamento da implementação
 
-**Data de referência:** 02/12/2026.
+**Data de referência:** 03/12/2026; código selecionado para apresentação: [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e).
 
 Esta seção registra a situação técnica das histórias de usuário
 e as divergências identificadas entre os requisitos originais
@@ -134,7 +134,7 @@ permanecem inalterados.
 | História | Situação técnica | Evidências principais |
 |---|---|---|
 | HU-01 | Implementada | PRs #6, #7 e #9; testes de cadastro |
-| HU-02 | Parcialmente atendida | PR #8; Issue #19 |
+| HU-02 | Parcialmente atendida | PR #8; antiga Issue #19 (excluída) |
 | HU-03 | Implementada | PR #10; testes de vistoria |
 | HU-04 | Implementada, com ressalva de unidade de tamanho | PR #14; testes de fotografias |
 | HU-05 | Implementada | PR #13; testes de histórico |
@@ -145,10 +145,10 @@ permanecem inalterados.
 
 | Critério | Situação observada | Encaminhamento |
 |---|---|---|
-| CA-02.3 | O sistema permite agendamentos simultâneos sem controle automático de capacidade ou incompatibilidade. | [Issue #19](https://github.com/Hemillio/triagio/issues/19). |
-| CA-02.4 | Não há mecanismo de indisponibilidade baseado na capacidade da oficina. | Tratar juntamente com a Issue #19. |
+| CA-02.3 | O sistema permite agendamentos simultâneos sem controle automático de capacidade ou incompatibilidade. | Não atendido; controle de capacidade fora do escopo desta entrega (antiga Issue #19). |
+| CA-02.4 | Não há mecanismo de indisponibilidade baseado na capacidade da oficina. | Não atendido; melhoria futura juntamente com o controle de capacidade. |
 | CA-04.3 e RN-03 | O requisito utiliza 3 MB; a implementação limita cada arquivo a 3 MiB, equivalentes a 3.145.728 bytes. | Confirmar a unidade pretendida com a equipe antes de alterar o requisito ou o código. |
-| CA-06.2 | O acompanhamento utiliza token, mas a interface ainda apresenta o menu da área interna. | Considerar na revisão da [Issue #17](https://github.com/Hemillio/triagio/issues/17). |
+| CA-06.2 | O acompanhamento utiliza token, mas a interface ainda apresenta o menu da área interna. | Limitação reconhecida na revisão da [Issue #17](https://github.com/Hemillio/triagio/issues/17); uso exclusivamente local. |
 | HU-06 | O acompanhamento foi validado localmente; o acesso remoto em ambiente publicado não foi validado. | Manter a restrição de demonstração local até que existam proteções adequadas. |
 
 ### 9.3 Restrições de segurança
@@ -165,7 +165,7 @@ e no [CD.md](CD.md).
 
 A revisão de segurança foi registrada pela responsável na
 [Issue #17](https://github.com/Hemillio/triagio/issues/17),
-com validação e encerramento ainda pendentes na data de referência.
+encerrada em 02/12/2026. Kauane registrou a validação complementar; Hemillio aprovou a revisão via WhatsApp, restrita ao cenário acadêmico local. A aprovação não elimina as limitações de segurança.
 
 ### 9.4 Evidências de verificação
 
@@ -174,6 +174,7 @@ com validação e encerramento ainda pendentes na data de referência.
 - [Execuções do GitHub Actions](https://github.com/Hemillio/triagio/actions).
 - [Histórico das iterações](ITERACOES.md).
 - [Registro da priorização do backlog](BACKLOG.md).
+- [Validação final do CI/CD](docs/validacao-final/ENTREGA_CICD.md) e [demonstração](docs/validacao-final/DEMONSTRACAO.md).
 
 Os 13 grupos de testes funcionais aprovados no relatório
 de validação não representam uma auditoria integral de
@@ -182,11 +183,7 @@ de todos os critérios de aceitação.
 
 ### 9.5 Registro das decisões de escopo
 
-As issues #19, #20 e #21 representam pendências ou
-possibilidades de evolução do sistema.
-
-A classificação dessas atividades como melhorias futuras
-depende de confirmação da equipe.
+As antigas issues #19 (capacidade da agenda), #20 (entrega do veículo) e #21 (melhorias restantes de interface) foram excluídas do GitHub. Hemillio confirmou via WhatsApp que essas evoluções ficam fora do escopo da entrega acadêmica atual. O controle de capacidade e a entrega do veículo não foram implementados. A aprovação do escopo não equivale ao atendimento integral dos critérios de aceitação; em particular, CA-02.3 e CA-02.4 continuam não atendidos. A divergência MB/MiB permanece registrada, sem mudança da unidade original.
 
 Nenhum requisito original foi removido ou reclassificado
 por esta atualização documental.

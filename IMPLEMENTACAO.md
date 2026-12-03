@@ -5,7 +5,8 @@ Este documento descreve a implementação efetiva do MVP do Triagio, sistema web
 - Disciplina: Engenharia de Software — UFT.
 - Referência: [Issue #18 — Documentar implementação do sistema](https://github.com/Hemillio/triagio/issues/18).
 - Versão analisada: [`c32ca33`](https://github.com/Hemillio/triagio/commit/c32ca33), após a integração do PR #28.
-- Data da documentação: 02/12/2026.
+- Data da documentação inicial: 02/12/2026.
+- Consolidação de 03/12/2026: versão de código selecionada [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e). A descrição técnica original foi preservada; desde a base analisada, houve atualização da action de Python e simplificação do rodapé e da página inicial, sem novas funcionalidades. O commit de interface e relatório foi integrado diretamente à `main`; a CI/CD passou.
 
 > O MVP destina-se à demonstração local com dados fictícios. A área interna não possui autenticação ou proteção CSRF. Não deve ser exposta à internet nem utilizada com dados reais nesta versão.
 
@@ -243,7 +244,7 @@ A tabela relaciona a implementação observada ao backlog de [`REQUISITOS.md`](R
 | --- | --- | --- |
 | HU-01 / CA-01.1 a CA-01.4 | Cadastro, associação, validação e placa única (`clientes`) | Fluxo implementado; testes de clientes e T01 |
 | HU-02 / CA-02.1 e CA-02.2 | Seleção de veículo, horário e vínculo (`agendamentos`) | Implementado; testes de agenda e T13 |
-| HU-02 / CA-02.3 e CA-02.4 | Validação de data/hora; simultaneidade permitida | Controle de conflitos por capacidade não implementado; decisão A-06 e Issue #19 |
+| HU-02 / CA-02.3 e CA-02.4 | Validação de data/hora; simultaneidade permitida | Controle de conflitos por capacidade não implementado; decisão A-06 e antiga Issue #19 (excluída, fora do escopo atual) |
 | HU-03 / CA-03.1 a CA-03.6 | Abertura, checklist e finalização (`vistorias`) | Implementado; testes de vistorias e T02–T04, T09–T10 |
 | HU-04 / CA-04.1 a CA-04.4 | Associação e validação de fotografias (`fotos.py`) | Implementado com limite de 3 MiB; testes de vistorias e T05–T08, T10.2 |
 | HU-05 / CA-05.1 a CA-05.3 | Busca por placa e histórico (`clientes`) | Implementado; testes de clientes/histórico e T11; laudo acessível a partir da vistoria/portal |
@@ -292,10 +293,10 @@ O CD automatiza a preparação e validação do pacote de demonstração; a inst
 | Área interna sem autenticação/autorização e formulários sem CSRF | Uso exclusivamente local; proteção antes de qualquer exposição externa. Ver [Issue #17](https://github.com/Hemillio/triagio/issues/17). |
 | Portal compartilha menu da área interna | Revisar isolamento da interface e acesso; ocultar menu por si só não substitui proteção das rotas. |
 | Token sem expiração ou revogação | Revisar ciclo de vida e proteção do link; não publicar tokens nas evidências. |
-| Agenda sem controle automático de capacidade | Permite horários simultâneos; definir critérios de conflito e capacidade. Ver [Issue #19](https://github.com/Hemillio/triagio/issues/19). |
+| Agenda sem controle automático de capacidade | Permite horários simultâneos; definir critérios de conflito e capacidade. Evolução fora do escopo atual, antiga Issue #19 excluída. |
 | Associação manual da vistoria ao agendamento | Melhorar a navegação para encaminhar o identificador correto e permitir seleção sem consulta ao banco. |
-| Entrega do veículo não implementada | Evolução do fluxo posterior à triagem. Ver [Issue #20](https://github.com/Hemillio/triagio/issues/20). |
-| Mensagens de upload em respostas textuais e ajustes visuais | Uniformizar a apresentação das mensagens e melhorar a interface. Ver [Issue #21](https://github.com/Hemillio/triagio/issues/21) para o tema de UI. |
+| Entrega do veículo não implementada | Evolução do fluxo posterior à triagem. Evolução fora do escopo atual, antiga Issue #20 excluída. |
+| Mensagens de upload em respostas textuais e ajustes visuais | Uniformizar a apresentação das mensagens e melhorar a interface. Melhorias restantes fora do escopo atual, antiga Issue #21 excluída. |
 | SQLite e arquivos em disco local | Definir hospedagem, armazenamento e backup antes de uso operacional. |
 | Configuração de fuso aplicada de modo desigual | Unificar o tratamento de datas se houver necessidade de suportar outros fusos. |
 | Dependências sem lockfile e Bootstrap via CDN | Considerar maior reprodutibilidade e recursos locais conforme necessidade futura. |
@@ -305,6 +306,12 @@ As referências às issues indicam temas relacionados, não atribuição de nova
 ## 11. Conclusão
 
 O Triagio possui os quatro módulos integrados em uma aplicação Flask, com persistência compartilhada, fluxo de vistoria, fotografias, histórico, acompanhamento e emissão de laudos. O código, as migrações, os testes e o pacote de entrega contínua sustentam a demonstração acadêmica local. A implementação deve ser distinguida dos requisitos ainda incompletos e das melhorias de segurança e capacidade necessárias para uma futura utilização operacional.
+
+### Consolidação da versão selecionada
+
+A versão [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e) foi escolhida por Hemillio via WhatsApp para a apresentação. A [execução 47022055003](https://github.com/Hemillio/triagio/actions/runs/47022055003) registrou 33 testes aprovados em 2,22 s, validação do pacote e publicação do Artifact `triagio-0814edbf1d63b55bd838f5edc8a40b2a56267b3e`. Os resultados específicos das validações anteriores continuam associados aos respectivos commits; não são reatribuídos à versão atual.
+
+A revisão de segurança da Kauane foi aprovada por Hemillio para uso local com dados fictícios. Os itens restantes das antigas issues #19, #20 e #21 foram retirados do escopo atual, não declarados implementados. Consulte [BACKLOG.md](BACKLOG.md), [REQUISITOS.md](REQUISITOS.md), [DEMONSTRACAO.md](docs/validacao-final/DEMONSTRACAO.md) e [ENTREGA_CICD.md](docs/validacao-final/ENTREGA_CICD.md).
 
 ### Documentos complementares
 
@@ -320,3 +327,5 @@ O Triagio possui os quatro módulos integrados em uma aplicação Flask, com per
 ### Histórico de revisão
 
 - 02/12/2026 — Primeira versão, documentando a implementação existente após o PR #28.
+
+- 03/12/2026 — Consolidação da versão de apresentação, das evidências e das decisões de escopo.

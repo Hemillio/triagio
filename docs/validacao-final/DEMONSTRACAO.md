@@ -3,7 +3,7 @@
 **Disciplina:** Engenharia de Software — UFT
 **Responsável pelo ensaio em Windows:** Hemillio Oliveira Santos
 **Data do ensaio:** 02/12/2026 (horário de Palmas/TO)
-**Situação deste documento:** rascunho para revisão da equipe; contém verificações pendentes identificadas de forma explícita.
+**Situação deste documento:** registro do ensaio original, complementado em 03/12/2026 pelas confirmações de Hemillio via WhatsApp. Os resultados das seções 1–8 correspondem ao ensaio original; as confirmações posteriores estão nas seções 9–10. A consolidação documental segue para revisão por PR.
 
 ## 1. Objetivo, escopo e ambiente
 
@@ -13,10 +13,10 @@ Validar o fluxo do MVP em ambiente acadêmico local e registrar os resultados da
 - **Ambiente do ensaio:** Windows 11, PyCharm e ambiente virtual `.venv`.
 - **Servidor usado:** `http://127.0.0.1:5057`, com `--no-debugger --no-reload --without-threads` e debug desativado.
 - **Banco de ensaio:** configuração local `TRIAGIO_DATABASE_URL=sqlite:///triagio-ensaio.db`, separada do banco padrão, com dados fictícios.
-- **Commit atual consultado na `main` remota:** [`4783a08bea89ce3e4f2d744e3d2ff7843a78f8af`](https://github.com/Hemillio/triagio/commit/4783a08bea89ce3e4f2d744e3d2ff7843a78f8af).
+- **Commit consultado na `main` remota no ensaio original:** [`4783a08bea89ce3e4f2d744e3d2ff7843a78f8af`](https://github.com/Hemillio/triagio/commit/4783a08bea89ce3e4f2d744e3d2ff7843a78f8af).
 - **Commit efetivamente usado no ensaio Windows:** `4783a08bea89ce3e4f2d744e3d2ff7843a78f8af`, confirmado no terminal pelo comando `git rev-parse HEAD`; coincide com a referência remota e com o SHA do Artifact listado abaixo.
 
-O teste manual foi feito na cópia local do repositório. **Ele ainda não equivale a um ensaio completo do ZIP final extraído em uma pasta limpa.** Não foi efetuada hospedagem pública.
+O teste manual foi feito na cópia local do repositório. **Esse primeiro ensaio não equivale à execução do ZIP final; o ensaio posterior do Artifact é registrado na seção 9.** Não foi efetuada hospedagem pública.
 
 ## 2. Testes automatizados e CD
 
@@ -26,9 +26,9 @@ O teste manual foi feito na cópia local do repositório. **Ele ainda não equiv
 | Suíte completa | Testes sem falhas | `33 passed in 2.71s` | Aprovado | Saída do PyCharm no ensaio |
 | GitHub Actions, commit remoto `4783a08` | CI e validação do pacote concluídos | Jobs **Executar testes do Triagio** e **Validar pacote local para demonstracao** com conclusão `success` | Aprovado | [Execução 46998348371](https://github.com/Hemillio/triagio/actions/runs/46998348371) |
 | Artifact do commit remoto | ZIP identificado pelo SHA e publicado após validação | `triagio-4783a08bea89ce3e4f2d744e3d2ff7843a78f8af` publicado (37.404 bytes, no registro da API GitHub) | Aprovado quanto à publicação | [Execução 46998348371](https://github.com/Hemillio/triagio/actions/runs/46998348371) |
-| Instalação manual do Artifact **deste mesmo commit** em pasta limpa no Windows | Migrações, servidor e fluxo completo executados a partir do ZIP | Não executado/registrado neste ensaio | **Pendente** | A realizar conforme `GUIA_CD_LOCAL.md` |
+| Instalação manual do Artifact **deste mesmo commit** em pasta limpa no Windows | Migrações, servidor e fluxo completo executados a partir do ZIP | Não executado/registrado no ensaio original | **Não verificado naquele ensaio** | Ver confirmação posterior na seção 9 |
 
-O Artifact mais recente, no momento da consulta, tinha expiração informada pelo GitHub para 09/12/2026 às 23:52 UTC. A versão final deverá ser identificada novamente se houver novos merges.
+O Artifact mais recente, no momento da consulta, tinha expiração informada pelo GitHub para 09/12/2026 às 23:52 UTC. A versão selecionada posteriormente consta na seção 9.
 
 **Escopo do CD:** entrega contínua de pacote ZIP validado; **não** implantação automática em servidor público. O ZIP exclui banco local, uploads, laudos, segredos e testes. O arquivo `docs/validacao-final/ENTREGA_CICD.md` documenta verificações complementares feitas por João em outro ambiente/commit; não substitui as verificações Windows deste relatório.
 
@@ -58,7 +58,7 @@ O Artifact mais recente, no momento da consulta, tinha expiração informada pel
 | **E01 — Recepção** | Cliente/veículo, agendamento e abertura de vistoria vinculada | Dois clientes/veículos fictícios usados; dois agendamentos; vistoria #1 do Civic vinculada ao agendamento #1 | **Aprovado** | Agenda e consulta ao banco |
 | **E02 — Vistoria** | Combustível, avarias, pertences, observações, fotos, finalização e bloqueio | Combustível `1/2`; avaria `Frente | Arranhão leve no para-choque`; pertence `Triângulo`; observação fictícia; 1 JPG anexado; finalização em 02/12/2026 às 23:12; POST de alteração retornou **HTTP 422** | **Aprovado no fluxo exercitado** | Capturas antes/depois, foto e resposta HTTP; falta evidência manual específica de novo upload após finalização se desejada |
 | **E03 — Consulta** | Histórico, portal por token e PDF | Histórico exibiu a vistoria #1 e datas; portal mostrou `Laudo disponível`; PDF A4 abriu com identificação, datas e checklist | **Aprovado no fluxo exercitado** | Capturas do histórico, portal e PDF, sem token exposto |
-| **E04 — Evidências** | CI/CD, identificação do pacote e aplicação local; falhas/retestes registrados | Jobs e Artifact do commit remoto atual identificados; aplicação local do repositório e 33 testes verificados | **Parcial** | Falta ensaiar e documentar **o ZIP final** em pasta limpa no Windows |
+| **E04 — Evidências** | CI/CD, identificação do pacote e aplicação local; falhas/retestes registrados | Jobs e Artifact do commit remoto atual identificados; aplicação local do repositório e 33 testes verificados | **Parcial** | Não verificado no ensaio original; ver confirmação posterior na seção 9 |
 
 ## 6. Falhas, correções e revalidações
 
@@ -71,7 +71,7 @@ O Artifact mais recente, no momento da consulta, tinha expiração informada pel
 - Exclusivamente acadêmico e local, com dados fictícios. A área interna ainda não exige autenticação nem oferece proteção CSRF; não utilizar em produção ou expor à internet.
 - O portal do cliente herda a navegação interna; ocultar o menu por si só não garante autorização. Tokens não possuem expiração/revogação.
 - O botão **Nova vistoria** da agenda não preenche automaticamente o `agendamento_id`; o ID foi consultado e preenchido manualmente no ensaio.
-- A agenda permite simultaneidade, sem controle automático de capacidade (Issue #19). Entrega do veículo não implementada (Issue #20); alterações de interface ampliadas podem ficar na Issue #21 conforme escopo acordado.
+- A agenda permite simultaneidade, sem controle automático de capacidade (antiga Issue #19). Entrega do veículo não implementada (antiga Issue #20); melhorias ampliadas de interface (antiga Issue #21) também ficam fora do escopo atual, conforme confirmação posterior de Hemillio. As três issues foram excluídas do GitHub.
 - Bootstrap via CDN requer internet para a apresentação visual completa; preparar contingência offline.
 - **Não publicar** capturas com o token integral de acompanhamento, imagens com direitos de terceiros sem autorização, dados de identificação reais, arquivo `.env`, banco de ensaio, PDFs privados ou credenciais.
 
@@ -82,19 +82,38 @@ O Artifact mais recente, no momento da consulta, tinha expiração informada pel
 3. Usar `127.0.0.1`, com debug desativado. Manter arquivos necessários e material visual de contingência já testado caso a internet falhe (Bootstrap por CDN pode ser afetado).
 4. Caso a aplicação ou a rede falhe na apresentação, mostrar capturas **sanitizadas** dos jobs, Artifact, agenda, vistoria, histórico, portal e PDF e os resultados documentados, deixando claro quais passos não puderam ser reproduzidos ao vivo.
 
-## 9. Pendências antes de declarar encerramento total
+## 9. Confirmações de encerramento — complemento de 03/12/2026
 
-- [ ] Confirmar com a equipe que #19, #20 e #21 permanecem como melhorias futuras ou registrar nova decisão de escopo.
-- [x] Registrar o SHA de `git rev-parse HEAD` do ambiente efetivamente testado (`4783a08`); ele coincide com o Artifact atualmente referenciado. Se a equipe selecionar outra versão definitiva, atualizar essa comparação.
-- [ ] Confirmar explicitamente o horário inserido em A01 e, se exigido, contar os agendamentos após o POST inválido de A02.
-- [ ] Revisar responsividade/contraste em I05 e percorrer os links principais de I01, guardando evidência resumida.
-- [ ] Salvar capturas autorizadas e **ocultar integralmente o token** antes de adicioná-las ao GitHub; não publicar imagem de terceiros sem permissão.
-- [ ] Baixar e executar o Artifact da versão **definitivamente aprovada** em ambiente Windows isolado e repetir o fluxo crítico.
-- [ ] Revisar este relatório com a equipe; publicar por PR seguindo `CONTRIBUTING.md`, preferencialmente em `docs/demonstracao-final`.
+**Fonte:** mensagem de Hemillio via WhatsApp, repassada por Danilo para esta consolidação. O responsável confirmou:
 
-## 10. Conclusão provisória
+- A aprovação da revisão de segurança da Kauane (Issue #17), considerando o uso local com dados fictícios e as limitações de autenticação, CSRF e gerenciamento de tokens.
+- A retirada do escopo atual das funcionalidades restantes das antigas issues #19, #20 e #21, passíveis de evolução futura.
+- O download e a extração de um Artifact do GitHub Actions em pasta separada do repositório no Windows, criação de ambiente virtual, instalação de dependências, migrações e inicialização do Flask com SQLite independente.
+- O sucesso do fluxo de cadastro de cliente e veículo, agendamento, vistoria, finalização, histórico e geração do laudo PDF nesse ensaio posterior.
+- A seleção do commit [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e) como versão definitiva do código para apresentação, sem novas alterações funcionais necessárias.
 
-Os testes específicos da agenda e os 33 testes automatizados passaram. O ensaio manual comprovou criação de agendamentos, simultaneidade, vínculo único com vistoria, checklist, anexo de foto, finalização, bloqueio de edição, histórico, acompanhamento e abertura do laudo PDF. A CI/CD gerou um Artifact aprovado na `main` remota. **A entrega final ainda depende de ensaio do pacote definitivo em pasta limpa no Windows, conferência dos pontos pendentes e revisão deste relatório pela equipe.**
+### 9.1 Identificação do pacote selecionado
+
+| Campo | Registro |
+|---|---|
+| Commit do código escolhido | `0814edbf1d63b55bd838f5edc8a40b2a56267b3e` |
+| Execução de CI/CD | [47022055003](https://github.com/Hemillio/triagio/actions/runs/47022055003) |
+| Resultado | 33 testes aprovados em 2,22 s; validação automatizada do pacote com sucesso |
+| Artifact publicado | `triagio-0814edbf1d63b55bd838f5edc8a40b2a56267b3e` |
+| ID do Artifact | `15679886210` |
+| Expiração informada | 09/12/2026 às 23h44 (Palmas), equivalente a 10/12 às 02h44 UTC |
+
+O ensaio posterior no Windows está confirmado por relato do responsável. Não foram fornecidos o SHA do ZIP efetivamente extraído, seu hash interno, capturas adicionais, contagens ou tempos de execução nesse relato. Assim, a seleção do código e a publicação do Artifact acima são verificáveis no GitHub, mas não se comprova independentemente a identidade exata do ZIP ensaiado no Windows. Conferir a identificação do pacote antes da apresentação e preservar a cópia local enquanto estiver disponível.
+
+### 9.2 Limites remanescentes
+
+- O ensaio original não registrou uma revisão sistemática de contraste/responsividade (I05) ou de todos os links (I01), nem capturas específicas da entrada em A01 e contagem posterior a A02. A confirmação posterior do fluxo crítico não transforma essas verificações específicas em aprovadas.
+- A demonstração deve permanecer local, com debug desativado e dados fictícios. Capturas complementares, quando utilizadas, precisam ocultar tokens e dados pessoais.
+- Este relatório foi inicialmente publicado por commit direto na main (`0814edb`); a presente consolidação está sujeita à revisão de outro integrante. A entrega acadêmica não equivale a uma auditoria de segurança ou validação integral de todos os requisitos.
+
+## 10. Conclusão consolidada
+
+Os testes e o fluxo integrado do ensaio original foram registrados nas seções anteriores. Hemillio confirmou posteriormente que executou um Artifact em ambiente Windows separado e que o fluxo crítico funcionou corretamente. A versão de código escolhida é `0814edb`, com CI/CD e publicação do pacote comprovadas. Não foram solicitadas novas funcionalidades para esta entrega. A apresentação ao professor, a conferência final do quadro e a revisão da consolidação ainda não são declaradas realizadas.
 
 ### Referências
 
