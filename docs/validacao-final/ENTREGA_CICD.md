@@ -2,9 +2,11 @@
 
 **Responsável:** João Mateus Monteiro Batista (jotaaa728)  
 **Data da validação:** 02/12/2026  
-**Commit validado:** 6651dd10c1902b7f564a49f8d1803adc3b05039f (main)
+**Commit validado no roteiro original:** 6651dd10c1902b7f564a49f8d1803adc3b05039f (main)
 
-## 1. Estado atualizado do plano
+**Nota de consolidação:** as seções 1–5 preservam o relato de 02/12/2026. A seção 6 registra a aprovação posterior do PR #32 e a versão de código selecionada para apresentação.
+
+## 1. Estado do plano na validação original
 
 | Item | Estado observado | Referência |
 |---|---|---|
@@ -67,4 +69,23 @@ O Artifact pode ser baixado pela execução do Actions durante o período de ret
 - Hemillio deve confirmar a análise registrada por Kauane e receber o link do Artifact para a demonstração no computador principal.
 - Não há implantação hospedada nem dados de produção neste fluxo.
 
-**Conclusão:** CI e pacote passaram; a suíte local passou; e os cenários P01–P06 e L01–L05 foram exercitados com dados fictícios. O relatório aguarda revisão da equipe e a confirmação de Hemillio sobre a Issue #17. Não se declara auditoria de segurança nem publicação pública.
+**Conclusão:** CI e pacote passaram; a suíte local passou; e os cenários P01–P06 e L01–L05 foram exercitados com dados fictícios. Na data do relato original, o relatório aguardava revisão e a confirmação de Hemillio sobre a Issue #17; consultar a seção 6 para o desfecho. Não se declara auditoria de segurança nem publicação pública.
+
+## 6. Consolidação de 03/12/2026
+
+O [PR #32](https://github.com/Hemillio/triagio/pull/32) foi aprovado por Kauane e Hemillio e integrado em 02/12/2026. Hemillio confirmou via WhatsApp a aprovação da revisão de segurança da Issue #17, a execução de um Artifact em pasta separada no Windows com sucesso no fluxo crítico e a seleção de [`0814edb`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e) como versão definitiva do código para apresentação. Os detalhes e limites desse relato constam em [DEMONSTRACAO.md](DEMONSTRACAO.md).
+
+A última execução consultada para o código escolhido, [47022055003](https://github.com/Hemillio/triagio/actions/runs/47022055003), apresentou sucesso nos dois jobs e 33 testes aprovados em 2,22 s. O Artifact foi publicado com os seguintes metadados verificados no GitHub:
+
+| Identificação | Valor |
+|---|---|
+| Commit do código selecionado | `0814edbf1d63b55bd838f5edc8a40b2a56267b3e` |
+| Nome do Artifact | `triagio-0814edbf1d63b55bd838f5edc8a40b2a56267b3e` |
+| ID | `15679886210` |
+| SHA-256 informado pelo GitHub para o Artifact publicado | `9743c86b65f8e7ead9217b69f84144a53fcb15056a4a3c01b975f95f61e4d5f0` |
+| Expiração | 09/12/2026 às 23h44 (Palmas); 10/12/2026 às 02h44 UTC |
+| Download | [Execução 47022055003](https://github.com/Hemillio/triagio/actions/runs/47022055003) |
+
+O digest acima corresponde ao Artifact publicado, não ao ZIP interno. O hash do ZIP interno da versão selecionada não foi informado; o hash registrado na seção 4 pertence à versão `6651dd1` e não deve ser reutilizado para esta versão. O relatório atualizado de Hemillio identifica o Artifact executado em Windows como correspondente ao commit 0814edb. O SHA-256 do ZIP interno permanece não informado. A versão selecionada deve ser identificada na cópia de demonstração; futuras alterações apenas documentais podem gerar novos Artifacts sem alterar o código aprovado. Não há necessidade de atualizar recursivamente o relatório a cada novo commit documental.
+
+A entrega permanece exclusivamente local, sem hospedagem pública e sem alterações nas dependências de aplicação. A publicação do pacote, os resultados do pipeline e a aprovação do PR são comprováveis no GitHub; os cenários manuais e a confirmação por WhatsApp permanecem atribuídos aos respectivos responsáveis.

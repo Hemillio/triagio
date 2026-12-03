@@ -74,7 +74,7 @@ O Artifact anterior `4783a08`, consultado no ensaio inicial, tinha expiração p
 - Exclusivamente acadêmico e local, com dados fictícios. A área interna ainda não exige autenticação nem oferece proteção CSRF; não utilizar em produção ou expor à internet.
 - O portal do cliente herda a navegação interna; ocultar o menu por si só não garante autorização. Tokens não possuem expiração/revogação.
 - O botão **Nova vistoria** da agenda não preenche automaticamente o `agendamento_id`; o ID foi consultado e preenchido manualmente no ensaio.
-- A agenda permite simultaneidade, sem controle automático de capacidade (antiga Issue #19). Entrega do veículo não implementada (antiga Issue #20). Melhorias visuais adicionais não contempladas nesta entrega (antiga Issue #21). O escopo acadêmico da versão `0814edb` não depende dessas funcionalidades; a confirmação final entre os integrantes deve ficar documentada.
+- A agenda permite simultaneidade, sem controle automático de capacidade (antiga Issue #19). Entrega do veículo não implementada (antiga Issue #20). Melhorias visuais adicionais não contempladas nesta entrega (antiga Issue #21). Hemillio confirmou via WhatsApp que essas funcionalidades permanecem fora do escopo acadêmico atual. As antigas issues #19, #20 e #21 foram excluídas do GitHub, sem que isso represente implementação das funcionalidades.
 - Bootstrap via CDN requer internet para a apresentação visual completa; preparar contingência offline.
 - **Não publicar** capturas com o token integral de acompanhamento, imagens com direitos de terceiros sem autorização, dados de identificação reais, arquivo `.env`, banco de ensaio, PDFs privados ou credenciais.
 
@@ -87,21 +87,21 @@ O Artifact anterior `4783a08`, consultado no ensaio inicial, tinha expiração p
 
 ## 9. Pendências antes de declarar encerramento total
 
-- [ ] Registrar a confirmação da equipe de que as antigas issues #19, #20 e #21 estão fora desta entrega acadêmica, sem impedir futuras melhorias.
+- [x] Registrar a confirmação de Hemillio, recebida via WhatsApp, de que as funcionalidades restantes das antigas issues #19, #20 e #21 estão fora desta entrega acadêmica.
 - [x] Registrar separadamente o commit `4783a08` do ensaio inicial e o Artifact definitivo `0814edb` executado em 03/12. Os dois ensaios não são apresentados como sendo do mesmo ZIP.
 - [ ] Confirmar explicitamente o horário inserido em A01 e, se exigido, contar os agendamentos após o POST inválido de A02.
 - [ ] Revisar responsividade/contraste em I05 e percorrer os links principais de I01, guardando evidência resumida.
 - [ ] Salvar capturas autorizadas e **ocultar integralmente o token** antes de adicioná-las ao GitHub; não publicar imagem de terceiros sem permissão.
 - [x] Baixar e executar o Artifact da versão **definitivamente escolhida** (`0814edb`) em pasta separada no Windows; o responsável confirmou o fluxo crítico no novo ambiente em 03/12.
-- [ ] Compartilhar esta atualização com a equipe para conferência final; registrar a aprovação da revisão de segurança da Kauane na Issue #17, se ainda não constar em comentário.
+- [x] Registrar a aprovação da revisão de segurança da Kauane, confirmada por Hemillio via WhatsApp. A confirmação pode ser complementada por comentário na Issue #17, já encerrada.
 - [ ] Salvar, se necessário, capturas individuais do fluxo no Artifact final para complementar a confirmação verbal do ensaio.
-- [ ] Enviar esta atualização documental para a `main` após verificação local (o registro anterior foi enviado diretamente, sem PR).
+- [x] Publicar a atualização do ensaio na main, conforme commit `8f9a348`. A revisão da consolidação documental segue pelo PR #33.
 
 ## 10. Conclusão dos ensaios
 
 Os testes específicos da agenda e os 33 testes automatizados passaram no ensaio inicial; a execução automatizada do GitHub Actions para o commit definitivo `0814edb` também concluiu os jobs de testes e validação do pacote com sucesso. O ensaio de 02/12 comprovou as regras da agenda, o vínculo da vistoria, o checklist, as fotos, a finalização, o bloqueio de edição, o histórico, o portal e o PDF. **O Artifact definitivo foi extraído e executado em uma pasta separada no Windows em 03/12**, e o responsável confirmou o fluxo funcional completo nesse ambiente. Permanecem as ressalvas de segurança da seção 7 e as verificações/documentações complementares identificadas na seção 9, mas **não há mais pendência de execução do pacote final**.
 
-## 11. Validação complementar — Artifact definitivo (02/12/2026)
+## 11. Validação complementar — Artifact definitivo (03/12/2026)
 
 **Commit validado:** `0814edbf1d63b55bd838f5edc8a40b2a56267b3e`
 
