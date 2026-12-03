@@ -150,7 +150,7 @@ Em 01/12/2026, Danilo executou uma validação independente em Fedora 44, Python
 
 Foram verificados cadastro, vistoria, checklist, restrições de fotografias, finalização e bloqueios posteriores, integração com histórico, portal por token, laudo e agenda. O [relatório integrado pelo PR #28](docs/validacao-cd/VALIDACAO_CD.md) contém os resultados observados, o ambiente, a identificação do pacote e as evidências.
 
-O relatório não comprova uma auditoria integral de segurança, todos os limites de fronteira, concorrência ou a validação individual de todos os integrantes. O ensaio posterior de um Artifact em Windows foi confirmado por Hemillio via WhatsApp. O SHA do ZIP efetivamente extraído não foi informado nessa confirmação; ver [DEMONSTRACAO.md](docs/validacao-final/DEMONSTRACAO.md).
+O relatório não comprova uma auditoria integral de segurança, todos os limites de fronteira, concorrência ou a validação individual de todos os integrantes. O ensaio posterior de um Artifact em Windows foi confirmado por Hemillio via WhatsApp. O relatório atualizado de Hemillio identifica o Artifact ensaiado como correspondente ao commit 0814edb; ver [DEMONSTRACAO.md](docs/validacao-final/DEMONSTRACAO.md).
 
 ### 2.4 Revisão de segurança e privacidade
 
@@ -298,7 +298,7 @@ Estas são observações fundamentadas nos registros, não uma ata de retrospect
 | Documentar implementação | Concluída — PR #30 aprovado e integrado; Issue #18 encerrada |
 | Priorizar backlog | Formalizado no PR #31; escopo confirmado por Hemillio via WhatsApp |
 | Confirmar validação individual de clientes e histórico | Confirmada no comentário da Kauane na Issue #17; 10 testes aprovados |
-| Selecionar pacote aprovado para apresentação e realizar ensaio | Versão 0814edb escolhida; ensaio de Artifact extraído em Windows confirmado por Hemillio; SHA do ZIP ensaiado não informado |
+| Selecionar pacote aprovado para apresentação e realizar ensaio | Versão 0814edb escolhida; ensaio de Artifact extraído em Windows confirmado por Hemillio; Artifact 0814edb identificado no relatório atualizado |
 | Validar portal, laudo e CD | Concluída conforme relatório do PR #32 e CI/CD da versão escolhida |
 | Revisar consolidação documental e conferir Kanban final | A realizar após esta contribuição |
 | Confirmar Review Parcial e registrar retrospectiva real | A confirmar pela equipe |
