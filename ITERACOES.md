@@ -280,12 +280,12 @@ Este burndown é uma **reconstrução retrospectiva**: os dez PRs foram selecion
 - **Unidade:** número de PRs do conjunto de dez que ainda não tinham sido integrados ao fim de cada dia.
 - **Linha ideal (primeira):** redução linear hipotética de 10 a 0 entre 19/11 e 03/12, calculada como `10 × (1 − d/14)`, em que `d` é o número de dias transcorridos desde 19/11.
 - **Linha observada (segunda):** saldo real após cada merge; não reduz por commits isolados nem por PR fechado sem integração.
-- O eixo horizontal apresenta **15 dias**, com rótulos alternados para evitar sobreposição. Todos os dias estão representados nas duas séries.
+- O eixo horizontal apresenta os **15 dias de 19/11 a 03/12**: os rótulos 19–30 são de novembro e 01–03 são de dezembro. Todos os dias estão representados nas duas séries.
 
 ```mermaid
 xychart-beta
     title "Burndown de PRs integrados - 19/11 a 03/12"
-    x-axis "Data" ["19/11", "", "21/11", "", "23/11", "", "25/11", "", "27/11", "", "29/11", "", "01/12", "", "03/12"]
+    x-axis "Dia (nov/dez)" ["19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "01", "02", "03"]
     y-axis "PRs restantes" 0 --> 10
     line [10, 9.29, 8.57, 7.86, 7.14, 6.43, 5.71, 5, 4.29, 3.57, 2.86, 2.14, 1.43, 0.71, 0]
     line [10, 10, 10, 10, 8, 7, 7, 7, 7, 7, 7, 7, 6, 2, 0]
@@ -321,7 +321,7 @@ Este segundo gráfico complementa o burndown: mostra em quais dias houve integra
 ```mermaid
 xychart-beta
     title "Commits no historico da main - 19/11 a 03/12"
-    x-axis "Data" ["19/11", "", "21/11", "", "23/11", "", "25/11", "", "27/11", "", "29/11", "", "01/12", "", "03/12"]
+    x-axis "Dia (nov/dez)" ["19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "01", "02", "03"]
     y-axis "Commits no dia" 0 --> 8
     bar [0, 0, 0, 0, 5, 5, 0, 0, 0, 0, 0, 0, 5, 8, 6]
 ```
