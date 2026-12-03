@@ -2,8 +2,8 @@
 
 **Disciplina:** Engenharia de Software — UFT
 **Responsável pelo ensaio em Windows:** Hemillio Oliveira Santos
-**Data do ensaio:** 02/12/2026 (horário de Palmas/TO)
-**Situação deste documento:** rascunho para revisão da equipe; contém verificações pendentes identificadas de forma explícita.
+**Datas dos ensaios:** 02 e 03/12/2026 (horário de Palmas/TO)
+**Situação deste documento:** validação funcional do pacote definitivo concluída; verificações e anexos complementares identificados como pendentes quando aplicável.
 
 ## 1. Objetivo, escopo e ambiente
 
@@ -11,12 +11,12 @@ Validar o fluxo do MVP em ambiente acadêmico local e registrar os resultados da
 
 - **Sistema:** Triagio, Flask com Python 3.14, SQLite e templates Jinja/Bootstrap.
 - **Ambiente do ensaio:** Windows 11, PyCharm e ambiente virtual `.venv`.
-- **Servidor usado:** `http://127.0.0.1:5057`, com `--no-debugger --no-reload --without-threads` e debug desativado.
-- **Banco de ensaio:** configuração local `TRIAGIO_DATABASE_URL=sqlite:///triagio-ensaio.db`, separada do banco padrão, com dados fictícios.
-- **Commit atual consultado na `main` remota:** [`4783a08bea89ce3e4f2d744e3d2ff7843a78f8af`](https://github.com/Hemillio/triagio/commit/4783a08bea89ce3e4f2d744e3d2ff7843a78f8af).
-- **Commit efetivamente usado no ensaio Windows:** `4783a08bea89ce3e4f2d744e3d2ff7843a78f8af`, confirmado no terminal pelo comando `git rev-parse HEAD`; coincide com a referência remota e com o SHA do Artifact listado abaixo.
+- **Servidores usados:** `http://127.0.0.1:5057` no ensaio inicial (02/12) e `http://127.0.0.1:5058` no teste do Artifact extraído (03/12), ambos locais, com debug desativado.
+- **Bancos de ensaio:** `TRIAGIO_DATABASE_URL=sqlite:///triagio-ensaio.db` (02/12) e `TRIAGIO_DATABASE_URL=sqlite:///triagio-demonstracao.db` (03/12), com dados fictícios e separados do banco padrão.
+- **Commit do ensaio inicial (02/12):** [`4783a08bea89ce3e4f2d744e3d2ff7843a78f8af`](https://github.com/Hemillio/triagio/commit/4783a08bea89ce3e4f2d744e3d2ff7843a78f8af).
+- **Versão definitiva escolhida para apresentação e ensaiada em pasta separada (03/12):** [`0814edbf1d63b55bd838f5edc8a40b2a56267b3e`](https://github.com/Hemillio/triagio/commit/0814edbf1d63b55bd838f5edc8a40b2a56267b3e). O commit anterior `4783a08` foi verificado no repositório durante o ensaio inicial; o `0814edb` identifica o Artifact extraído e testado posteriormente.
 
-O teste manual foi feito na cópia local do repositório. **Ele ainda não equivale a um ensaio completo do ZIP final extraído em uma pasta limpa.** Não foi efetuada hospedagem pública.
+O ensaio de 02/12 foi realizado na cópia local do repositório. **Em 03/12, o ZIP do Artifact definitivo também foi extraído e executado em uma pasta independente no Windows**, com ambiente virtual e banco próprios; o responsável confirmou o fluxo completo descrito na seção 11. Não foi efetuada hospedagem pública.
 
 ## 2. Testes automatizados e CD
 
@@ -26,9 +26,12 @@ O teste manual foi feito na cópia local do repositório. **Ele ainda não equiv
 | Suíte completa | Testes sem falhas | `33 passed in 2.71s` | Aprovado | Saída do PyCharm no ensaio |
 | GitHub Actions, commit remoto `4783a08` | CI e validação do pacote concluídos | Jobs **Executar testes do Triagio** e **Validar pacote local para demonstracao** com conclusão `success` | Aprovado | [Execução 46998348371](https://github.com/Hemillio/triagio/actions/runs/46998348371) |
 | Artifact do commit remoto | ZIP identificado pelo SHA e publicado após validação | `triagio-4783a08bea89ce3e4f2d744e3d2ff7843a78f8af` publicado (37.404 bytes, no registro da API GitHub) | Aprovado quanto à publicação | [Execução 46998348371](https://github.com/Hemillio/triagio/actions/runs/46998348371) |
-| Instalação manual do Artifact **deste mesmo commit** em pasta limpa no Windows | Migrações, servidor e fluxo completo executados a partir do ZIP | Não executado/registrado neste ensaio | **Pendente** | A realizar conforme `GUIA_CD_LOCAL.md` |
+| Instalação manual do Artifact antigo `4783a08` em pasta limpa no Windows | Execução independente do ZIP anterior | Não realizada; a equipe adotou para a entrega a versão posterior `0814edb` | Substituído pelo ensaio final | Ver seção 11 |
+| CI/CD da versão definitiva `0814edb` | Testes e validação automática do pacote | Ambos os jobs **Executar testes do Triagio** e **Validar pacote local para demonstracao** concluíram com `success` | **Aprovado** | [Execução 47022055003](https://github.com/Hemillio/triagio/actions/runs/47022055003) |
+| Artifact da versão definitiva | ZIP disponibilizado pelo GitHub Actions | `triagio-0814edbf1d63b55bd838f5edc8a40b2a56267b3e` gerado (37.328 bytes conforme GitHub) | **Aprovado** | [Execução 47022055003](https://github.com/Hemillio/triagio/actions/runs/47022055003) |
+| Execução independente do Artifact definitivo no Windows | Instalação, migrações e fluxo funcional | Pacote extraído, `.venv` criado, dependências instaladas, migrações executadas, servidor em `127.0.0.1:5058` e fluxo funcional confirmado pelo responsável | **Aprovado no ensaio relatado** | Captura do PowerShell de 03/12 e seção 11 |
 
-O Artifact mais recente, no momento da consulta, tinha expiração informada pelo GitHub para 09/12/2026 às 23:52 UTC. A versão final deverá ser identificada novamente se houver novos merges.
+O Artifact anterior `4783a08`, consultado no ensaio inicial, tinha expiração prevista para 09/12/2026. O Artifact definitivo `0814edb` foi gerado em 03/12/2026 e tem expiração informada pelo GitHub para **10/12/2026 às 02:44 UTC**. A retenção é limitada; conservar uma cópia local autorizada se necessária à apresentação.
 
 **Escopo do CD:** entrega contínua de pacote ZIP validado; **não** implantação automática em servidor público. O ZIP exclui banco local, uploads, laudos, segredos e testes. O arquivo `docs/validacao-final/ENTREGA_CICD.md` documenta verificações complementares feitas por João em outro ambiente/commit; não substitui as verificações Windows deste relatório.
 
@@ -58,12 +61,12 @@ O Artifact mais recente, no momento da consulta, tinha expiração informada pel
 | **E01 — Recepção** | Cliente/veículo, agendamento e abertura de vistoria vinculada | Dois clientes/veículos fictícios usados; dois agendamentos; vistoria #1 do Civic vinculada ao agendamento #1 | **Aprovado** | Agenda e consulta ao banco |
 | **E02 — Vistoria** | Combustível, avarias, pertences, observações, fotos, finalização e bloqueio | Combustível `1/2`; avaria `Frente | Arranhão leve no para-choque`; pertence `Triângulo`; observação fictícia; 1 JPG anexado; finalização em 02/12/2026 às 23:12; POST de alteração retornou **HTTP 422** | **Aprovado no fluxo exercitado** | Capturas antes/depois, foto e resposta HTTP; falta evidência manual específica de novo upload após finalização se desejada |
 | **E03 — Consulta** | Histórico, portal por token e PDF | Histórico exibiu a vistoria #1 e datas; portal mostrou `Laudo disponível`; PDF A4 abriu com identificação, datas e checklist | **Aprovado no fluxo exercitado** | Capturas do histórico, portal e PDF, sem token exposto |
-| **E04 — Evidências** | CI/CD, identificação do pacote e aplicação local; falhas/retestes registrados | Jobs e Artifact do commit remoto atual identificados; aplicação local do repositório e 33 testes verificados | **Parcial** | Falta ensaiar e documentar **o ZIP final** em pasta limpa no Windows |
+| **E04 — Evidências** | CI/CD, identificação do pacote e aplicação local; falhas/retestes registrados | CI/CD e Artifact `0814edb` verificados; ZIP extraído em pasta separada no Windows, com instalação e execução local; fluxo integrado confirmado pelo responsável | **Aprovado no ensaio; anexos complementares pendentes** | Captura do terminal, execução 47022055003 e seção 11 |
 
 ## 6. Falhas, correções e revalidações
 
-- **Tela de cadastro de veículo:** durante verificações anteriores ocorreu erro HTTP 500 por referência Jinja à rota inexistente `clientes.listar_veiculos`. A referência correta é `clientes.lista_veiculos`. A página voltou a responder 200 no teste de Flask e no navegador após iniciar a instância atualizada; verificar que o commit escolhido para o pacote final mantém essa correção.
-- **Porta e instâncias do servidor:** a porta 5056 exibia resposta de uma instância antiga; 5060 gerou `ERR_UNSAFE_PORT` no navegador; a demonstração continuou em `127.0.0.1:5057` com debug desligado.
+- **Tela de cadastro de veículo:** durante verificações anteriores ocorreu erro HTTP 500 por referência Jinja à rota inexistente `clientes.listar_veiculos`. A referência correta é `clientes.lista_veiculos`. A página voltou a responder 200 no teste de Flask e no navegador após iniciar a instância atualizada; no teste do Artifact `0814edb`, a página de veículos respondeu HTTP 200, sem reprodução desse problema.
+- **Porta e instâncias do servidor:** a porta 5056 retornou erro HTTP 500; uma instância antiga foi cogitada, mas não confirmada. A porta 5060 gerou `ERR_UNSAFE_PORT` no navegador; a demonstração continuou em `127.0.0.1:5057` com debug desligado.
 - **Teste A02 com HTTP 000:** primeira tentativa ocorreu após interromper o Flask com Ctrl+C; ao manter o Flask no Local (2) e executar o `curl` no Local (1), o servidor retornou HTTP 422. Esse erro foi de execução do ensaio, não evidência de falha funcional.
 
 ## 7. Limitações, privacidade e segurança
@@ -71,7 +74,7 @@ O Artifact mais recente, no momento da consulta, tinha expiração informada pel
 - Exclusivamente acadêmico e local, com dados fictícios. A área interna ainda não exige autenticação nem oferece proteção CSRF; não utilizar em produção ou expor à internet.
 - O portal do cliente herda a navegação interna; ocultar o menu por si só não garante autorização. Tokens não possuem expiração/revogação.
 - O botão **Nova vistoria** da agenda não preenche automaticamente o `agendamento_id`; o ID foi consultado e preenchido manualmente no ensaio.
-- A agenda permite simultaneidade, sem controle automático de capacidade (Issue #19). Entrega do veículo não implementada (Issue #20); alterações de interface ampliadas podem ficar na Issue #21 conforme escopo acordado.
+- A agenda permite simultaneidade, sem controle automático de capacidade (antiga Issue #19). Entrega do veículo não implementada (antiga Issue #20). Melhorias visuais adicionais não contempladas nesta entrega (antiga Issue #21). O escopo acadêmico da versão `0814edb` não depende dessas funcionalidades; a confirmação final entre os integrantes deve ficar documentada.
 - Bootstrap via CDN requer internet para a apresentação visual completa; preparar contingência offline.
 - **Não publicar** capturas com o token integral de acompanhamento, imagens com direitos de terceiros sem autorização, dados de identificação reais, arquivo `.env`, banco de ensaio, PDFs privados ou credenciais.
 
@@ -84,17 +87,37 @@ O Artifact mais recente, no momento da consulta, tinha expiração informada pel
 
 ## 9. Pendências antes de declarar encerramento total
 
-- [ ] Confirmar com a equipe que #19, #20 e #21 permanecem como melhorias futuras ou registrar nova decisão de escopo.
-- [x] Registrar o SHA de `git rev-parse HEAD` do ambiente efetivamente testado (`4783a08`); ele coincide com o Artifact atualmente referenciado. Se a equipe selecionar outra versão definitiva, atualizar essa comparação.
+- [ ] Registrar a confirmação da equipe de que as antigas issues #19, #20 e #21 estão fora desta entrega acadêmica, sem impedir futuras melhorias.
+- [x] Registrar separadamente o commit `4783a08` do ensaio inicial e o Artifact definitivo `0814edb` executado em 03/12. Os dois ensaios não são apresentados como sendo do mesmo ZIP.
 - [ ] Confirmar explicitamente o horário inserido em A01 e, se exigido, contar os agendamentos após o POST inválido de A02.
 - [ ] Revisar responsividade/contraste em I05 e percorrer os links principais de I01, guardando evidência resumida.
 - [ ] Salvar capturas autorizadas e **ocultar integralmente o token** antes de adicioná-las ao GitHub; não publicar imagem de terceiros sem permissão.
-- [ ] Baixar e executar o Artifact da versão **definitivamente aprovada** em ambiente Windows isolado e repetir o fluxo crítico.
-- [ ] Revisar este relatório com a equipe; publicar por PR seguindo `CONTRIBUTING.md`, preferencialmente em `docs/demonstracao-final`.
+- [x] Baixar e executar o Artifact da versão **definitivamente escolhida** (`0814edb`) em pasta separada no Windows; o responsável confirmou o fluxo crítico no novo ambiente em 03/12.
+- [ ] Compartilhar esta atualização com a equipe para conferência final; registrar a aprovação da revisão de segurança da Kauane na Issue #17, se ainda não constar em comentário.
+- [ ] Salvar, se necessário, capturas individuais do fluxo no Artifact final para complementar a confirmação verbal do ensaio.
+- [ ] Enviar esta atualização documental para a `main` após verificação local (o registro anterior foi enviado diretamente, sem PR).
 
-## 10. Conclusão provisória
+## 10. Conclusão dos ensaios
 
-Os testes específicos da agenda e os 33 testes automatizados passaram. O ensaio manual comprovou criação de agendamentos, simultaneidade, vínculo único com vistoria, checklist, anexo de foto, finalização, bloqueio de edição, histórico, acompanhamento e abertura do laudo PDF. A CI/CD gerou um Artifact aprovado na `main` remota. **A entrega final ainda depende de ensaio do pacote definitivo em pasta limpa no Windows, conferência dos pontos pendentes e revisão deste relatório pela equipe.**
+Os testes específicos da agenda e os 33 testes automatizados passaram no ensaio inicial; a execução automatizada do GitHub Actions para o commit definitivo `0814edb` também concluiu os jobs de testes e validação do pacote com sucesso. O ensaio de 02/12 comprovou as regras da agenda, o vínculo da vistoria, o checklist, as fotos, a finalização, o bloqueio de edição, o histórico, o portal e o PDF. **O Artifact definitivo foi extraído e executado em uma pasta separada no Windows em 03/12**, e o responsável confirmou o fluxo funcional completo nesse ambiente. Permanecem as ressalvas de segurança da seção 7 e as verificações/documentações complementares identificadas na seção 9, mas **não há mais pendência de execução do pacote final**.
+
+## 11. Validação complementar — Artifact definitivo (02/12/2026)
+
+**Commit validado:** `0814edbf1d63b55bd838f5edc8a40b2a56267b3e`
+
+**GitHub Actions:** https://github.com/Hemillio/triagio/actions/runs/47022055003
+
+O pacote definitivo do Triagio foi baixado do GitHub Actions, extraído em uma pasta independente do repositório original (`Triagio-Demonstracao`) e executado no Windows, sem realizar alterações funcionais na versão do repositório.
+
+Foi criado um ambiente virtual Python 3.14, com instalação das dependências e aplicação das migrações em um banco SQLite de demonstração separado.
+
+O servidor Flask foi iniciado em `http://127.0.0.1:5058`, com o modo debug desativado, sem debugger e sem reload. As páginas inicial e de veículos responderam com HTTP 200. A ausência de `favicon.ico` produziu uma resposta 404 para o ícone da aba, sem impedir o funcionamento das páginas.
+
+O responsável pelo ensaio confirmou o funcionamento do fluxo completo, incluindo cadastro de cliente e veículo, agendamento, realização e finalização de vistoria, consulta ao histórico e abertura do laudo PDF.
+
+**Resultado:** validação funcional do Artifact definitivo concluída com sucesso no ambiente local de demonstração.
+
+**Observação sobre evidências:** os logs de instalação, migração e inicialização foram registrados em captura de tela. As demais etapas foram confirmadas pelo responsável, mas ainda podem receber capturas adicionais caso sejam exigidas pela equipe ou pela disciplina. O teste foi exclusivamente local, com dados fictícios, e não autoriza uso público do sistema.
 
 ### Referências
 
@@ -103,4 +126,5 @@ Os testes específicos da agenda e os 33 testes automatizados passaram. O ensaio
 - [GUIA_CD_LOCAL.md](../../GUIA_CD_LOCAL.md)
 - [ENTREGA_CICD.md](ENTREGA_CICD.md)
 - [VALIDACAO_CD.md](../validacao-cd/VALIDACAO_CD.md)
-- [GitHub Actions — 46998348371](https://github.com/Hemillio/triagio/actions/runs/46998348371)
+- [GitHub Actions — ensaio inicial (commit 4783a08)](https://github.com/Hemillio/triagio/actions/runs/46998348371)
+- [GitHub Actions — Artifact definitivo (commit 0814edb)](https://github.com/Hemillio/triagio/actions/runs/47022055003)
